@@ -8,14 +8,19 @@ function svg(n){return '<svg viewBox="0 0 200 460" aria-hidden="true"><use href=
 host.innerHTML='<div class="glass-row">'+secs.map(function(s){var n=s.dataset.chap;return '<a class="pane" data-n="'+n+'" href="#c'+n+'">'+svg(n)+'<span>Chương '+n+'</span></a>';}).join("")+'</div><p class="glass-note" aria-live="polite"></p>';
 secs.forEach(function(s){s.querySelector(".chap-head").insertAdjacentHTML("afterbegin",'<span class="pane chap-pane" data-n="'+s.dataset.chap+'">'+svg(s.dataset.chap)+'</span>');});
 var note=host.querySelector(".glass-note");
-function upd(fresh){
+var want={},seen=false;
+function flush(){host.querySelectorAll("a.pane").forEach(function(p){p.classList.toggle("lit",!!want[p.dataset.n]);});
+  host.classList.toggle("whole",secs.every(function(s){return want[s.dataset.chap];}));}
+function upd(){
   var n=0;
   secs.forEach(function(s){var on=s.querySelector(".chap-done input").checked;n+=on;
-    document.querySelectorAll('.pane[data-n="'+s.dataset.chap+'"]').forEach(function(p){p.classList.toggle("lit",on);
+    document.querySelectorAll('.pane[data-n="'+s.dataset.chap+'"]').forEach(function(p){if(p.matches("a")){want[s.dataset.chap]=on;if(seen||!on)p.classList.toggle("lit",on);}else p.classList.toggle("lit",on);
       if(p.matches("a"))p.setAttribute("aria-label","Chương "+s.dataset.chap+(on?", đã ôn":", chưa ôn"));});});
-  host.classList.toggle("whole",n===secs.length);
+  if(seen||n<secs.length)host.classList.toggle("whole",n===secs.length);
   note.textContent=n===secs.length?"Bức kính đã sáng trọn vẹn. Bạn đã ôn đủ 6 chương.":n?"Đã sáng "+n+"/6 ô. Đánh dấu “Đã ôn” ở đầu chương để thắp ô tiếp theo.":"Ôn xong chương nào, đánh dấu “Đã ôn” ở đầu chương đó để thắp sáng ô kính.";
 }
-secs.forEach(function(s){s.querySelector(".chap-done input").addEventListener("change",function(){upd(true);});});
+secs.forEach(function(s){s.querySelector(".chap-done input").addEventListener("change",upd);});
 upd();
+if("IntersectionObserver" in window)new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;if(seen)flush();},{threshold:.3}).observe(host.querySelector(".glass-row"));
+else{seen=true;flush();}
 })();

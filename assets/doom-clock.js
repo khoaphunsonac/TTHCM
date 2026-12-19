@@ -2,7 +2,7 @@
 (function(){
 var EXAM=Date.parse("2026-12-21T13:00:00+07:00"), LENGTH=50*60e3;
 var host=document.getElementById("clock"); if(!host)return;
-var RM=matchMedia("(prefers-reduced-motion: reduce)"),root=document.documentElement;
+var RM={get matches(){return document.documentElement.classList.contains("rm");}},root=document.documentElement;
 var U=[["d","ngày"],["h","giờ"],["m","phút"],["s","giây"]];
 host.innerHTML='<div class="ck-row" aria-hidden="true">'+U.map(function(u){return '<div class="ck-unit"><div class="ck-num" data-u="'+u[0]+'"><i>0</i><i>0</i></div><span>'+u[1]+'</span></div>';}).join("")+'</div><p class="ck-cap"></p>';
 var cap=host.querySelector(".ck-cap"),wrap=document.querySelector(".sigil-wrap"),ticks=[],hand;
@@ -26,5 +26,5 @@ function tick(){
   setTimeout(tick,left>0?(left%1000||1000)+8:1000);
 }
 tick();
-if(!RM.matches)setInterval(function(){if(document.hidden)return;host.classList.add("glitch");setTimeout(function(){host.classList.remove("glitch");},480);},10000);
+setInterval(function(){if(document.hidden||RM.matches)return;host.classList.add("glitch");setTimeout(function(){host.classList.remove("glitch");},480);},10000);
 })();

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ôn tập kiến thức Tư tưởng Hồ Chí Minh</title>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("tthcm:theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<script>/* chuyển động: theo máy, trừ khi người xem đã tự chọn */(function(){var d=document.documentElement,q=matchMedia("(prefers-reduced-motion: reduce)"),m=null;try{m=localStorage.getItem("tthcm:motion")}catch(e){}d.classList.toggle("rm",m?m==="off":q.matches)})()</script>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{
@@ -24,7 +25,7 @@
 [data-theme=dark] .theme-btn svg{transform:rotate(180deg)}
 .theme-btn svg{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
-@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+html.rm{scroll-behavior:auto}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
 ::selection{background:var(--accent);color:var(--on-accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
@@ -160,10 +161,10 @@ header.top{box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--accent) 30%,transpa
 .toc-chap,.toc .lvl1{letter-spacing:0}
 .btn.dark:hover{box-shadow:0 6px 20px -8px var(--accent)}
 </style>
-<link rel="stylesheet" href="assets/doom.css">
-<script src="assets/doom.js" defer></script>
-<script src="assets/doom-glass.js" defer></script>
-<script src="assets/doom-music.js" defer></script>
+<link rel="stylesheet" href="assets/doom.css?v=20261219b">
+<script src="assets/doom.js?v=20261219b" defer></script>
+<script src="assets/doom-glass.js?v=20261219b" defer></script>
+<script src="assets/doom-music.js?v=20261219b" defer></script>
 </head>
 <body>
 <header class="top">

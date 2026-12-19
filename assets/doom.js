@@ -4,7 +4,7 @@ var SIGIL="<svg class=\"sigil\" viewBox=\"0 0 600 600\" fill=\"none\" stroke=\"c
 document.querySelectorAll("[data-sigil]").forEach(function(h){h.insertAdjacentHTML("afterbegin",'<div class="sigil-wrap'+(h.tagName==="MAIN"?" sg-index":"")+'" aria-hidden="true">'+SIGIL+'</div>');});
 requestAnimationFrame(function(){document.documentElement.classList.add("doom-lit");});
 var host=document.querySelector("[data-embers]");
-if(!host||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+if(!host||document.documentElement.classList.contains("rm"))return;
 var cv=document.createElement("canvas");cv.className="embers";cv.setAttribute("aria-hidden","true");host.prepend(cv);
 var ctx=cv.getContext("2d"),W=0,H=0,dpr=Math.min(devicePixelRatio||1,2),P=[],run=true;
 function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
@@ -25,7 +25,7 @@ requestAnimationFrame(tick);
 /* press ripple + spark burst for every control */
 (function(){
 var SEL=".btn,.tab,.exam-btn,.opt,.dot,.theme-btn,a.card,.chap-done";
-var RM=matchMedia("(prefers-reduced-motion: reduce)");
+var RM={get matches(){return document.documentElement.classList.contains("rm");}};
 document.addEventListener("pointerdown",function(e){
   var el=e.target.closest&&e.target.closest(SEL); if(!el||el.disabled||el.hasAttribute("disabled"))return;
   var r=el.getBoundingClientRect(),rp=document.createElement("span");rp.className="fx-ripple";
@@ -36,4 +36,15 @@ document.addEventListener("pointerdown",function(e){
     var a=Math.random()*6.283,d=24+Math.random()*46;
     s.animate([{transform:"translate(-50%,-50%) scale(1)",opacity:1},{transform:"translate(calc(-50% + "+Math.cos(a)*d+"px),calc(-50% + "+Math.sin(a)*d+"px)) scale(.1)",opacity:0}],{duration:420+Math.random()*260,easing:"cubic-bezier(.16,1,.3,1)"}).onfinish=(function(n){return function(){n.remove();};})(s);}
 },{passive:true});
+})();
+/* devices that ask for less motion get a still page, plus a way to turn the effects on here */
+(function(){
+var root=document.documentElement,KEY="tthcm:motion",saved=null;try{saved=localStorage.getItem(KEY);}catch(e){}
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&saved!=="off")return;
+var on=!root.classList.contains("rm"),b=document.createElement("button");b.type="button";b.className="motion-btn";
+b.textContent=on?"Tắt hiệu ứng":"Bật hiệu ứng";b.title="Thiết bị của bạn đang bật chế độ giảm chuyển động";
+b.onclick=function(){try{localStorage.setItem(KEY,on?"off":"on");}catch(e){}
+  root.classList.toggle("rm",on);on=!on;b.textContent=on?"Tắt hiệu ứng":"Bật hiệu ứng";
+  if(on&&document.querySelector("[data-embers]")&&!document.querySelector(".embers"))location.reload();};
+document.body.appendChild(b);
 })();

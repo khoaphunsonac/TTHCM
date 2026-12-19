@@ -52,10 +52,8 @@ header.top::after{
 /* embers canvas */
 .embers{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 
-@media (prefers-reduced-motion: reduce){
-  .sigil .sg-o,.sigil .sg-i{animation:none}
-  .sigil-wrap{transition:none}
-}
+.rm .sigil .sg-o,.rm .sigil .sg-i{animation:none}
+.rm .sigil-wrap{transition:none}
 
 /* placements */
 .sg-index{width:min(760px,130vw);aspect-ratio:1;left:50%;top:50%;translate:-50% -54%}
@@ -124,7 +122,7 @@ html,body{overflow-x:clip}
 .scene .sc-sky{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;object-position:100% 50%;transform:translate(calc(var(--px)*-10px),calc(var(--py)*-6px)) scale(1.08);transition:transform 2.4s cubic-bezier(.16,1,.3,1)}
 .scene.in .sc-sky{transform:translate(calc(var(--px)*-10px),calc(var(--py)*-6px))}
 .scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.sc-fog{position:absolute;left:0;bottom:0;width:200%;height:62%;background:url(img/fog.webp) 0 100%/50% 100% repeat-x;opacity:.16;mix-blend-mode:screen;animation:sc-fog 70s linear infinite}
+.sc-fog{position:absolute;left:0;bottom:0;width:200%;height:62%;background:url(img/fog.webp?v=20261219b) 0 100%/50% 100% repeat-x;opacity:.16;mix-blend-mode:screen;animation:sc-fog 70s linear infinite}
 @keyframes sc-fog{to{transform:translateX(-50%)}}
 .scene .px{transition:transform .5s cubic-bezier(.16,1,.3,1)}
 .scene .p1{transform:translate(calc(var(--px)*6px),0)}
@@ -235,10 +233,11 @@ a.pane:hover:not(.lit){--gl:.3}
 @media (max-width:1240px){.music-on body{padding-bottom:260px}}
 .music-btn + .theme-btn{margin-left:0}
 
-@media (prefers-reduced-motion: reduce){
-  .fx-ripple,.fx-spark,.sc-ember{animation:none;display:none}
-  .fx-wrath.on .wrath-face{animation:none}
-  .scene *{transition-duration:.01s!important;transition-delay:0s!important}
-  .scene *,.sc-fog,.time-crit .timer,.glass.whole .glass-row,.fx-wrath.on :is(.wrath-cracks,.wf-crown g,.wf-mouth){animation:none!important}
-  .gl-sh path,.ck-hand{transition-duration:.01s;transition-delay:0s}
-}
+/* reduced motion: class "rm" is set in <head> from the device setting or the visitor's own choice */
+.rm :is(.fx-ripple,.fx-spark,.sc-ember){animation:none;display:none}
+.rm .scene *{transition-duration:.01s!important;transition-delay:0s!important}
+.rm :is(.scene *,.sc-fog,.timer,.glass-row,.wrath-face,.wrath-cracks,.wf-crown g,.wf-mouth){animation:none!important}
+.rm :is(.gl-sh path,.ck-hand){transition-duration:.01s;transition-delay:0s}
+.motion-btn{position:fixed;left:16px;bottom:16px;z-index:80;font:500 14px/1.3 "Be Vietnam Pro",system-ui,sans-serif;padding:10px 14px;border-radius:11px;border:1px solid var(--accent);background:var(--paper);color:var(--ink);cursor:pointer;box-shadow:0 12px 28px -14px rgba(0,0,0,.7)}
+.motion-btn:hover{background:var(--accent-soft)}
+@media (max-width:640px){.music-on .motion-btn{bottom:262px}}
