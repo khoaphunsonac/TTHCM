@@ -2,7 +2,8 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07090a">
 <title>Ôn tập kiến thức Tư tưởng Hồ Chí Minh</title>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("tthcm:theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <script>/* chuyển động: theo máy, trừ khi người xem đã tự chọn */(function(){var d=document.documentElement,q=matchMedia("(prefers-reduced-motion: reduce)"),m=null;try{m=localStorage.getItem("tthcm:motion")}catch(e){}d.classList.toggle("rm",m?m==="off":q.matches)})()</script>
@@ -161,10 +162,10 @@ header.top{box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--accent) 30%,transpa
 .toc-chap,.toc .lvl1{letter-spacing:0}
 .btn.dark:hover{box-shadow:0 6px 20px -8px var(--accent)}
 </style>
-<link rel="stylesheet" href="assets/doom.css?v=20261219c">
-<script src="assets/doom.js?v=20261219c" defer></script>
-<script src="assets/doom-glass.js?v=20261219c" defer></script>
-<script src="assets/doom-music.js?v=20261219c" defer></script>
+<link rel="stylesheet" href="assets/doom.css?v=20261219e">
+<script src="assets/doom.js?v=20261219e" defer></script>
+<script src="assets/doom-glass.js?v=20261219e" defer></script>
+<script src="assets/doom-music.js?v=20261219e" defer></script>
 </head>
 <body>
 <header class="top">
@@ -660,8 +661,15 @@ document.addEventListener("scroll", onScroll, {passive:true}); onScroll();
 const toc = document.getElementById("toc");
 const setHH = () => document.documentElement.style.setProperty("--hh", document.querySelector("header.top").offsetHeight+"px");
 setHH(); addEventListener("resize", setHH);
-document.getElementById("tocBtn").onclick = () => toc.classList.toggle("open");
-nav.addEventListener("click", () => toc.classList.remove("open"));
+const tocBtn = document.getElementById("tocBtn");
+const openToc = v => {
+  if (v) document.documentElement.style.setProperty("--toc-top", Math.max(0, document.querySelector("header.top").getBoundingClientRect().bottom)+"px");
+  toc.classList.toggle("open", v); document.documentElement.classList.toggle("toc-open", v);
+  tocBtn.setAttribute("aria-expanded", v); tocBtn.textContent = v ? "Đóng" : "Mục lục";
+};
+tocBtn.onclick = () => openToc(!toc.classList.contains("open"));
+nav.addEventListener("click", () => openToc(false));
+matchMedia("(min-width:961px)").addEventListener("change", () => openToc(false));
 // Tiến độ ôn
 const KEY = "tthcm:done";
 let done = {}; try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){}

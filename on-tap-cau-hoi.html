@@ -2,7 +2,8 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07090a">
 <title>Luyện đề Tư tưởng Hồ Chí Minh</title>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("tthcm:theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <script>/* chuyển động: theo máy, trừ khi người xem đã tự chọn */(function(){var d=document.documentElement,q=matchMedia("(prefers-reduced-motion: reduce)"),m=null;try{m=localStorage.getItem("tthcm:motion")}catch(e){}d.classList.toggle("rm",m?m==="off":q.matches)})()</script>
@@ -161,10 +162,10 @@ h2{font-family:var(--display);text-transform:uppercase;letter-spacing:.03em;font
 .timer,.pill{font-variant-numeric:tabular-nums}
 .fc .face small{font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;font-size:14px}
 </style>
-<link rel="stylesheet" href="assets/doom.css?v=20261219c">
-<script src="assets/doom.js?v=20261219c" defer></script>
-<script src="assets/doom-fx.js?v=20261219c" defer></script>
-<script src="assets/doom-music.js?v=20261219c" defer></script>
+<link rel="stylesheet" href="assets/doom.css?v=20261219e">
+<script src="assets/doom.js?v=20261219e" defer></script>
+<script src="assets/doom-fx.js?v=20261219e" defer></script>
+<script src="assets/doom-music.js?v=20261219e" defer></script>
 </head>
 <body>
 <header class="top">
@@ -197,7 +198,7 @@ h2{font-family:var(--display);text-transform:uppercase;letter-spacing:.03em;font
         </select></label>
       <label><input type="checkbox" id="optTimer"> Bấm giờ 50 phút</label>
       <label><input type="checkbox" id="optFx" checked> Hiệu ứng khi chọn đáp án</label>
-      <label>Số câu (trộn ngẫu nhiên) <input type="number" id="optN" min="5" max="160" value="40" style="width:70px"></label>
+      <label>Số câu (trộn ngẫu nhiên) <input type="number" id="optN" inputmode="numeric" min="5" max="160" value="40" style="width:70px"></label>
       <p class="fx-hint" id="fxHint" role="status" hidden></p>
     </div>
 
@@ -205,7 +206,7 @@ h2{font-family:var(--display);text-transform:uppercase;letter-spacing:.03em;font
       <b>Về đáp án.</b> Đề HK232 (mã 4858) <b>chấm theo đáp án tham khảo</b> kèm theo đề. Ở 26/40 câu, đáp án tham khảo khác <i>Giáo trình Tư tưởng Hồ Chí Minh</i> (Bộ GD&ĐT, 2021), ví dụ câu “chân lý”: đáp án tham khảo chọn <i>“Đảng có vững cách mệnh mới thành công”</i>, giáo trình ghi <i>“Đồng bào Nam Bộ là dân nước Việt Nam”</i>. Ở những câu này, phần giải thích ghi rõ giáo trình chọn gì và căn cứ ở đâu.
       Các đề còn lại không có đáp án gốc, nên đáp án ở đây do mình tự lập theo giáo trình. Câu nào giáo trình không nói rõ sẽ được gắn nhãn <span class="tag u">Chưa chắc</span>.
     </div>
-    <p class="muted" style="font-size:14px">Phím tắt khi làm bài: <kbd>1</kbd>–<kbd>4</kbd> hoặc <kbd>A</kbd>–<kbd>D</kbd> để chọn · <kbd>Enter</kbd>/<kbd>→</kbd> câu tiếp · <kbd>←</kbd> câu trước · <kbd>F</kbd> đánh dấu.</p>
+    <p class="muted keys" style="font-size:14px">Phím tắt khi làm bài: <kbd>1</kbd>–<kbd>4</kbd> hoặc <kbd>A</kbd>–<kbd>D</kbd> để chọn · <kbd>Enter</kbd>/<kbd>→</kbd> câu tiếp · <kbd>←</kbd> câu trước · <kbd>F</kbd> đánh dấu.</p>
   </section>
 
   <!-- QUIZ -->
@@ -232,6 +233,7 @@ h2{font-family:var(--display);text-transform:uppercase;letter-spacing:.03em;font
         </div>
       </div>
       <div class="dots" id="qDots"></div>
+      <div class="qend" id="qEnd"></div>
     </div>
   </section>
 
@@ -636,6 +638,15 @@ function startTimer(){
 function stopTimer(){ if (timerId) clearInterval(timerId); timerId=null; document.documentElement.classList.remove("time-crit"); }
 const fmt = s => String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
 
+// Điện thoại: thanh dưới chỉ có Trước / Đánh dấu / Tiếp; Thoát và Nộp bài nằm dưới bảng số câu (câu cuối: Nộp bài lên thanh dưới)
+const phone = matchMedia("(max-width:640px)"), actRow = $("#bNext").parentNode;
+function placeActions(){
+  if (!state) return;
+  const last = state.i === state.items.length-1;
+  if (phone.matches){ $("#qEnd").append($("#bQuit")); if (last) actRow.append($("#bSubmit")); else $("#qEnd").append($("#bSubmit")); }
+  else actRow.append($("#bQuit"), $("#bNext"), $("#bSubmit"));
+}
+phone.addEventListener("change", placeActions);
 function renderQ(){
   const it = state.items[state.i], q = it.q, total = state.items.length;
   const revealed = state.mode==="instant" ? it.pick!==null : state.done;
@@ -653,8 +664,9 @@ function renderQ(){
   $("#qExplain").innerHTML = revealed ? explainHTML(q, it) : "";
   $("#bPrev").disabled = state.i===0;
   $("#bNext").classList.toggle("hidden", state.i===total-1);
-  $("#bSubmit").classList.toggle("hidden", state.done);
-  $("#bFlag").textContent = it.flag ? "Bỏ đánh dấu" : "Đánh dấu";
+  $("#bSubmit").classList.toggle("hidden", !!state.done);
+  placeActions();
+  $("#bFlag").textContent = it.flag ? "Bỏ dấu" : "Đánh dấu";
   $("#qDots").innerHTML = state.items.map((x,k) => {
     let c="dot"; if(k===state.i) c+=" cur"; if(x.flag) c+=" flag";
     const rv = state.mode==="instant" ? x.pick!==null : state.done;
@@ -767,9 +779,9 @@ function renderBank(){
   const k = norm($("#bankQ").value.trim());
   const rows = [];
   ALLQ.forEach(q => { const hay = norm(q.q+" "+q.opts.join(" ")+" "+q.note); if (!k || hay.includes(k)) rows.push(
-    `<tr><td style="white-space:nowrap" class="muted">${q.examName}<br>#${q.num}</td><td><b>${esc(q.q)}</b><br>→ <span style="color:var(--ok);font-weight:600">${LET[q.ans]}. ${esc(q.opts[q.ans])}</span> ${q.unsure?'<span class="tag u">Chưa chắc</span>':''}${q.tb!=null?` <span class="tag k">Giáo trình: ${esc(quoteOpt(q.opts[q.tb]))}</span>`:''}<div class="muted" style="font-size:14px">${esc(q.note)}</div></td></tr>`); });
+    `<tr><td style="white-space:nowrap" class="muted">${q.examName} <br>#${q.num}</td><td><b>${esc(q.q)}</b><br>→ <span style="color:var(--ok);font-weight:600">${LET[q.ans]}. ${esc(q.opts[q.ans])}</span> ${q.unsure?'<span class="tag u">Chưa chắc</span>':''}${q.tb!=null?` <span class="tag k">Giáo trình: ${esc(quoteOpt(q.opts[q.tb]))}</span>`:''}<div class="muted" style="font-size:14px">${esc(q.note)}</div></td></tr>`); });
   FLASH.forEach(s => s.cards.forEach((c,i) => { if (!k || norm(c.join(" ")).includes(k)) rows.push(
-    `<tr><td class="muted" style="white-space:nowrap">${s.name.replace("Bản ghi lại đề ","Ghi lại ")}<br>#${i+1}</td><td><b>${esc(c[0])}</b><br>→ <span style="color:var(--ok);font-weight:600">${esc(c[1])}</span>${c[2]?`<div class="muted" style="font-size:14px">${esc(c[2])}</div>`:""}</td></tr>`); }));
+    `<tr><td class="muted" style="white-space:nowrap">${s.name.replace("Bản ghi lại đề ","Ghi lại ")} <br>#${i+1}</td><td><b>${esc(c[0])}</b><br>→ <span style="color:var(--ok);font-weight:600">${esc(c[1])}</span>${c[2]?`<div class="muted" style="font-size:14px">${esc(c[2])}</div>`:""}</td></tr>`); }));
   $("#bankList").innerHTML = `<p class="muted">${rows.length} kết quả</p><table class="list-table"><tbody>${rows.slice(0,300).join("")}</tbody></table>`;
 }
 $("#bankQ").addEventListener("input", renderBank);

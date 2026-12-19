@@ -122,7 +122,7 @@ html,body{overflow-x:clip}
 .scene .sc-sky{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;object-position:100% 50%;transform:translate(calc(var(--px)*-10px),calc(var(--py)*-6px)) scale(1.08);transition:transform 2.4s cubic-bezier(.16,1,.3,1)}
 .scene.in .sc-sky{transform:translate(calc(var(--px)*-10px),calc(var(--py)*-6px))}
 .scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.sc-fog{position:absolute;left:0;bottom:0;width:200%;height:62%;background:url(img/fog.webp?v=20261219c) 0 100%/50% 100% repeat-x;opacity:.16;mix-blend-mode:screen;animation:sc-fog 70s linear infinite}
+.sc-fog{position:absolute;left:0;bottom:0;width:200%;height:62%;background:url(img/fog.webp?v=20261219e) 0 100%/50% 100% repeat-x;opacity:.16;mix-blend-mode:screen;animation:sc-fog 70s linear infinite}
 @keyframes sc-fog{to{transform:translateX(-50%)}}
 .scene .px{transition:transform .5s cubic-bezier(.16,1,.3,1)}
 .scene .p1{transform:translate(calc(var(--px)*6px),0)}
@@ -242,3 +242,90 @@ a.pane:hover:not(.lit){--gl:.3}
 .motion-btn:hover{background:var(--accent-soft)}
 @media (max-width:640px){.music-on .motion-btn{bottom:262px}}
 .fx-hint{flex-basis:100%;margin:0;font-size:14px;line-height:1.5;color:var(--warn)}
+
+/* flashcards: swap faces at mid-turn, Safari does not hide the far side reliably */
+.fc .face{-webkit-backface-visibility:hidden;transition:visibility 0s .13s}
+.fc .back,.fc.flip .front{visibility:hidden}
+.fc.flip .back{visibility:visible}
+.rm .fc .face{transition:none}
+
+/* ======== phones (checked at 440x956, iPhone Pro Max) ======== */
+html{background:var(--bg)}
+button,a,label,select,.fc{touch-action:manipulation}
+@media (hover:none){
+  .exam-btn:hover:not([disabled]),a.card:hover,a.pane:hover{transform:none}
+  .keys,kbd{display:none}
+}
+@media (max-width:640px), (pointer:coarse) and (max-height:500px){
+  /* cheaper to draw while scrolling */
+  body{background-attachment:scroll}
+  body::after{display:none}
+  .doom-lit .sigil-wrap{filter:none}
+  header.top{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--paper)}
+  .theme-btn{width:44px;height:44px}
+  .btn,.tab,.search,select.btn{min-height:44px}
+  .tab,a.btn{display:inline-grid;place-items:center}
+  input:not([type=checkbox]):not([type=radio]),select,.settings select,.settings input[type=number],select.btn{font-size:16px}
+  .top-inner,.layout,main,footer{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+  .layout main,body[data-embers] main{padding-left:0;padding-right:0}
+  body[data-embers]{min-height:100svh;padding:max(76px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+  .corner{top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right))}
+  footer{padding-bottom:max(40px,env(safe-area-inset-bottom))}
+  /* player sits at the end of the page instead of covering the questions */
+  .music-panel{position:static;width:auto;margin:0 16px max(20px,env(safe-area-inset-bottom))}
+  body[data-embers] .music-panel{width:100%;margin:24px 0 0}
+  html.music-on body:not(#x){padding-bottom:0}
+  html.music-on body[data-embers]:not(#x){padding-bottom:20px}
+  .motion-btn{bottom:max(16px,env(safe-area-inset-bottom));min-height:44px}
+  html:has(#v-quiz:not(.hidden)) .motion-btn{display:none}
+}
+@media (max-width:640px){
+  /* quiz page: header scrolls away, answers get the screen */
+  body:has(#v-quiz) > header.top{position:relative}
+  .tab{font-size:13.5px}
+  main{padding-top:20px}
+  .settings{display:grid;grid-template-columns:1fr;gap:0;padding:4px 16px}
+  .settings label{min-height:50px;justify-content:flex-start;gap:12px;font-size:16px;border-bottom:1px solid var(--line)}
+  .settings label:last-of-type{border-bottom:0}
+  .settings input[type=checkbox]{width:22px;height:22px;margin:0}
+  .settings label:has(select,input[type=number]){justify-content:space-between}
+  .settings select{max-width:62%;min-height:44px}.settings input[type=number]{min-height:44px;text-align:center}
+  .fx-hint{padding:4px 0 12px}
+  .qtext{font-size:20px;margin-bottom:16px}
+  .opt{min-height:54px;font-size:17px;align-items:center}
+  .opt .k{margin-top:0}
+  .dots{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+  .dot{width:auto;height:44px;font-size:15px}
+  .qend{display:flex;gap:10px;margin-top:20px}.qend .btn{flex:1;min-height:48px}
+  .qnav{position:fixed;left:0;right:0;bottom:0;z-index:60;margin:0;flex-wrap:nowrap;gap:10px;padding:10px 16px max(10px,env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line)}
+  .qnav .row{flex:1 1 auto;flex-wrap:nowrap}
+  .qnav .btn{min-height:50px;white-space:nowrap;font-size:15.5px}
+  .qnav .row:last-child{flex:1 1 34%}
+  #v-quiz{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+  body:has(#v-quiz:not(.hidden)) > main{z-index:20}
+  #v-result .score + .row{display:grid;grid-template-columns:1fr 1fr}
+  #v-result .score + .row .btn{white-space:nowrap}
+  #v-result .score + .row .btn:last-child{grid-column:1/-1}
+  #v-result .row label{display:flex;align-items:center;gap:8px;min-height:44px}
+  #v-result input[type=radio]{width:20px;height:20px;margin:0}
+  .fc{min-height:min(400px,46svh)}
+  .list-table,.list-table tbody,.list-table tr,.list-table td{display:block;width:auto}
+  .list-table tr{padding:14px 0;border-bottom:1px solid var(--line)}
+  .list-table td{border:0;padding:0}.list-table td:first-child{width:auto;margin-bottom:4px}.list-table td:first-child br{display:none}
+  /* review page: title row scrolls off, contents + search stay */
+  body:has(#tocBtn) > header.top{top:-58px}
+  html:has(#tocBtn){scroll-padding-top:84px}
+  .top-inner{padding-top:8px;padding-bottom:8px;gap:8px 10px}
+  .layout{padding-top:24px}
+  aside.toc{top:var(--toc-top,108px);overscroll-behavior:contain;padding-bottom:max(40px,env(safe-area-inset-bottom))}
+  .toc a{padding-top:11px;padding-bottom:11px;font-size:15.5px}.toc a.sub{font-size:15px}
+  .chap-done{min-height:44px;padding:4px 16px;font-size:15px;margin-top:6px}.chap-done input{width:20px;height:20px}
+}
+/* held sideways */
+@media (pointer:coarse) and (max-height:500px){
+  header.top{position:relative!important}
+  .ck-num{font-size:56px}
+  body[data-embers] h1{font-size:44px;margin-bottom:10px}
+  body[data-embers] main > p{margin-bottom:16px}.clock{margin-bottom:18px}
+  .scene{aspect-ratio:auto;height:320px}
+}

@@ -48,3 +48,10 @@ b.onclick=function(){try{localStorage.setItem(KEY,on?"off":"on");}catch(e){}
   if(on&&document.querySelector("[data-embers]")&&!document.querySelector(".embers"))location.reload();};
 document.body.appendChild(b);
 })();
+/* iPhone: Safari bar follows the theme, and :active works on touch */
+(function(){
+var m=document.querySelector("meta[name=theme-color]"),r=document.documentElement;
+function set(){if(m)m.content=getComputedStyle(r).getPropertyValue("--bg").trim();}
+set();new MutationObserver(set).observe(r,{attributes:true,attributeFilter:["data-theme"]});
+document.addEventListener("touchstart",function(){},{passive:true});
+})();
