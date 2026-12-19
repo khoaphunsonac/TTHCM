@@ -4,14 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ôn thi Tư tưởng Hồ Chí Minh</title>
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{--bg:#f6f3ee;--paper:#fffdf9;--ink:#1f1a17;--muted:#6b625b;--line:#e4ddd3;--accent:#a3261c}
 @media (prefers-color-scheme:dark){:root{--bg:#171412;--paper:#211d1a;--ink:#f1ebe4;--muted:#a59a90;--line:#3a332d;--accent:#e0675a}}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Be Vietnam Pro",Roboto,Arial,sans-serif;padding:24px}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:24px}
 main{max-width:720px;width:100%}
-h1{font-size:32px;margin:0 0 6px}
-p{color:var(--muted);margin:0 0 26px}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.12;letter-spacing:-.025em;margin:0 0 12px}
+p{color:var(--muted);margin:0 0 30px;font-size:17px;line-height:1.6;max-width:58ch;text-wrap:pretty}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 a.card{display:block;text-decoration:none;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;transition:transform .12s,border-color .12s}
 a.card:hover{transform:translateY(-3px);border-color:var(--accent)}

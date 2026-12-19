@@ -4,89 +4,136 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ôn tập kiến thức Tư tưởng Hồ Chí Minh</title>
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{
-  --bg:#f6f3ee; --paper:#fffdf9; --ink:#1f1a17; --muted:#6b625b; --line:#e4ddd3;
-  --accent:#a3261c; --accent-soft:#f6e3df; --gold:#9a6700; --gold-soft:#fff3d1; --ok:#1d7a46; --ok-soft:#dff2e6;
-  --font: "Segoe UI", "Be Vietnam Pro", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --bg:#f7f4ef; --paper:#fffdfa; --sunk:#efeae2; --ink:#1d1916; --ink-2:#3d3631; --muted:#6e655d; --line:#e3dcd1;
+  --accent:#9c2a1f; --accent-ink:#7e2018; --accent-soft:#f5e4df; --on-accent:#fff; --gold:#7a5300; --gold-soft:#fbf0d4; --gold-line:#ead7a6;
+  --sans:"Be Vietnam Pro", system-ui, sans-serif; --serif:"Literata", Georgia, serif;
+  color-scheme: light;
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#171412; --paper:#211d1a; --ink:#f1ebe4; --muted:#a59a90; --line:#3a332d;
-    --accent:#e0675a; --accent-soft:#3b221f; --gold:#e3b341; --gold-soft:#3a2f12; --ok:#4cc184; --ok-soft:#173226; }
+  :root{ --bg:#161311; --paper:#1f1b18; --sunk:#26211d; --ink:#efe8e0; --ink-2:#d6cdc3; --muted:#a3988d; --line:#352e28;
+    --accent:#ec8274; --accent-ink:#f29a8e; --accent-soft:#3a2420; --on-accent:#1d1110; --gold:#e8c36a; --gold-soft:#2e2614; --gold-line:#4a3d1c; color-scheme: dark; }
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16.5px;line-height:1.62}
-a{color:var(--accent)}
-header.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top-inner{max-width:1240px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:14px}
-.brand{font-weight:700}
-.brand small{display:block;color:var(--muted);font-weight:500;font-size:12.5px}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+a{color:var(--accent);text-underline-offset:3px}
+input{caret-color:var(--accent)}
+*{scrollbar-color:var(--line) transparent}
+
+/* header */
+header.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.top-inner{max-width:1200px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;gap:14px}
+.brand{font-weight:700;font-size:16px;letter-spacing:-.01em;line-height:1.3;min-width:0}
+.brand small{display:block;color:var(--muted);font-weight:400;font-size:12.5px;letter-spacing:0}
 .top-inner .sp{flex:1}
-.search{font:inherit;font-size:14.5px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);width:240px}
-.btn{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 13px;border-radius:999px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.search{font:inherit;font-size:14.5px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);width:260px;transition:border-color .15s, box-shadow .15s}
+.search::placeholder{color:var(--muted)}
+.search:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.btn{font:inherit;font-size:14px;font-weight:500;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:9px 15px;border-radius:10px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s}
+.btn:hover{border-color:var(--ink-2)}
 .btn.dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.layout{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:34px;padding:26px 22px 80px}
-aside.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding-right:6px;font-size:14.5px}
-.toc h4{margin:0 0 8px;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
-.toc a{display:block;color:var(--ink);text-decoration:none;padding:5px 10px;border-radius:8px;border-left:2px solid transparent}
-.toc a.sub{padding-left:24px;color:var(--muted);font-size:14px}
-.toc a:hover{background:var(--paper)}
-.toc a.active{border-left-color:var(--accent);background:var(--paper);color:var(--accent)}
-.progress-box{margin-top:16px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-size:13.5px}
-.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:6px}
-.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
-main{min-width:0}
-.hero{padding:6px 0 18px;border-bottom:1px solid var(--line);margin-bottom:26px}
-.hero h1{font-size:34px;line-height:1.2;margin:0 0 8px;letter-spacing:-.3px}
-.hero p{color:var(--muted);margin:0;max-width:760px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.chip{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
-section.chap{margin:0 0 46px}
-.chap-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
-.chap-num{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
-.chap h2{font-size:26px;line-height:1.25;margin:0}
-.chap-sum{color:var(--muted);margin:4px 0 18px}
-.chap-done{margin-left:auto;font-size:13.5px;display:flex;gap:6px;align-items:center;white-space:nowrap;cursor:pointer}
-h3{font-size:19px;margin:26px 0 10px;padding-top:4px}
-h4{font-size:16.5px;margin:18px 0 6px}
-p{margin:8px 0}
-ul,ol{margin:6px 0 10px;padding-left:22px}
-li{margin:3px 0}
-.box{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
-.quote{border-left:4px solid var(--accent);background:var(--paper);padding:12px 16px;border-radius:0 12px 12px 0;margin:12px 0;font-style:italic}
-.quote cite{display:block;font-style:normal;color:var(--muted);font-size:13.5px;margin-top:4px}
-.trap{background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);border-radius:12px;padding:12px 16px;margin:12px 0;font-size:15.5px}
-.trap::before{content:"Bẫy đề";display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--gold);margin-right:8px}
-.key{background:var(--accent-soft);color:var(--accent);padding:0 5px;border-radius:5px;font-weight:600}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0}
-.mini{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.mini b{display:block;margin-bottom:4px}
-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--paper);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
-th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{background:color-mix(in srgb,var(--line) 50%,var(--paper));font-size:13.5px}
+.btn.dark:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+
+/* layout */
+.layout{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:56px;padding:40px 28px 120px}
+aside.toc{position:sticky;top:88px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;padding-right:8px;font-size:14px;line-height:1.4}
+.toc h4{margin:0 0 10px 10px;font-size:13px;font-weight:600;color:var(--muted)}
+.toc a{display:block;color:var(--ink-2);text-decoration:none;padding:6px 10px;border-radius:8px;transition:background .15s,color .15s}
+.toc a:not(.sub){font-weight:600;color:var(--ink);margin-top:8px}
+.toc a.sub{padding-left:22px;color:var(--muted);font-size:13.5px}
+.toc a:hover{background:var(--sunk);color:var(--ink)}
+.toc a.active{background:var(--accent-soft);color:var(--accent-ink)}
+.progress-box{margin:20px 0 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-size:13.5px;color:var(--ink-2)}
+.bar{height:5px;background:var(--sunk);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s cubic-bezier(.2,.8,.2,1)}
+
+main{min-width:0;max-width:740px}
+/* reading typography */
+main p, main li, main td, .quote, .mini, .ev{font-family:var(--serif)}
+main p, main li{font-size:17.5px;line-height:1.72;color:var(--ink-2)}
+main b, main strong{color:var(--ink);font-weight:650}
+
+.hero{padding:0 0 28px;border-bottom:1px solid var(--line);margin-bottom:44px}
+.hero h1{font-size:clamp(30px,4vw,44px);line-height:1.12;margin:0 0 14px;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+.hero p{margin:0;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font-size:13px;font-weight:500;padding:5px 11px;border-radius:999px;background:var(--sunk);color:var(--ink-2)}
+
+section.chap{margin:0 0 72px}
+.chap-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.chap-num{font-size:clamp(24px,2.6vw,30px);font-weight:500;color:var(--accent);letter-spacing:-.02em;white-space:nowrap}
+.chap h2{font-size:clamp(24px,2.6vw,30px);line-height:1.2;margin:0;letter-spacing:-.02em;font-weight:700;flex:1 1 300px;text-wrap:balance}
+.chap-sum{color:var(--muted)!important;font-size:16px!important;margin:12px 0 8px!important;font-family:var(--sans)!important}
+.chap-done{font-size:13.5px;font-weight:500;display:flex;gap:7px;align-items:center;white-space:nowrap;cursor:pointer;color:var(--muted);padding:4px 10px;border:1px solid var(--line);border-radius:99px;background:var(--paper)}
+.chap-done:has(input:checked){color:var(--accent-ink);border-color:transparent;background:var(--accent-soft)}
+.chap-done input{accent-color:var(--accent);margin:0}
+
+h3{font-size:22.5px;line-height:1.3;margin:48px 0 12px;letter-spacing:-.015em;font-weight:700;text-wrap:balance}
+h4{font-size:17px;line-height:1.35;margin:28px 0 8px;font-weight:600;color:var(--ink)}
+p{margin:10px 0}
+ul,ol{margin:8px 0 14px;padding-left:24px}
+li{margin:6px 0;padding-left:2px}
+li::marker{color:var(--muted)}
+ul ul{margin-top:4px}
+
+.key{color:var(--accent-ink);font-weight:600;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 30%,transparent);text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-skip-ink:none}
+
+.box{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0}
+.quote{position:relative;background:var(--paper);border:1px solid var(--line);padding:20px 24px 20px 50px;border-radius:14px;margin:20px 0;font-style:italic;font-size:17.5px;line-height:1.7;color:var(--ink)}
+.quote::before{content:"“";position:absolute;left:16px;top:6px;font-family:var(--serif);font-style:normal;font-size:52px;line-height:1;color:var(--accent);opacity:.55}
+.quote cite{display:block;font-style:normal;font-family:var(--sans);color:var(--muted);font-size:13.5px;margin-top:10px}
+.trap{background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:14px;padding:14px 18px;margin:20px 0;font-family:var(--serif);font-size:16.5px;line-height:1.65;color:var(--ink)}
+.trap::before{content:"Bẫy đề";display:inline-block;font-family:var(--sans);font-size:12px;font-weight:700;color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent);padding:2px 9px;border-radius:99px;margin-right:9px;vertical-align:1px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px 0}
+.mini{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:16px;line-height:1.6;color:var(--ink-2)}
+.mini > b:first-child{display:block;margin-bottom:6px;font-family:var(--sans);font-size:15px;font-weight:700;color:var(--ink)}
+
+table{width:100%;border-collapse:separate;border-spacing:0;margin:18px 0;font-size:15.5px;background:var(--paper);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+th,td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.55}
+td{color:var(--ink-2)}
+th{background:var(--sunk);font-size:13px;font-weight:600;color:var(--ink-2)}
 tr:last-child td{border-bottom:none}
-.timeline{position:relative;margin:14px 0;padding-left:22px;border-left:2px solid var(--line)}
-.timeline .ev{position:relative;margin:0 0 14px}
-.timeline .ev::before{content:"";position:absolute;left:-29px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
-.timeline .ev b{color:var(--accent)}
-.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
-.flow span{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:6px 11px;font-weight:600;font-size:14.5px}
+td b{font-family:var(--serif)}
+
+.timeline{position:relative;margin:18px 0;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.timeline .ev{position:relative;margin:0 0 18px;font-size:16.5px;line-height:1.68;color:var(--ink-2)}
+.timeline .ev::before{content:"";position:absolute;left:-26px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
+.timeline .ev > b:first-child{display:block;color:var(--ink);font-family:var(--sans);font-size:15.5px;margin-bottom:2px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0}
+.flow > b{font-size:14.5px;font-weight:600;color:var(--ink-2);margin-right:6px!important}
+.flow span{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:5px 11px;font-weight:600;font-size:14px}
 .flow i{font-style:normal;color:var(--muted)}
-details.recall{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:0 16px}
-details.recall summary{cursor:pointer;padding:12px 0;font-weight:600}
-details.recall[open]{padding-bottom:12px}
-mark{background:#ffe58a;color:#1f1a17;border-radius:3px}
+mark{background:#ffe27a;color:#1d1916;border-radius:3px;padding:0 1px}
 .hidden-by-search{display:none!important}
-.muted{color:var(--muted)}
-@media (max-width:900px){
-  .layout{grid-template-columns:1fr}
-  aside.toc{position:fixed;inset:60px 0 0 0;background:var(--bg);z-index:25;padding:18px 22px;max-height:none;display:none}
+.muted{color:var(--muted)!important}
+
+@media (max-width:960px){
+  .layout{grid-template-columns:1fr;padding:28px 20px 100px}
+  main{max-width:none}
+  aside.toc{position:fixed;inset:auto 0 0 0;top:var(--hh,108px);max-height:none;background:var(--bg);z-index:25;padding:16px 20px 40px;display:none;border-top:1px solid var(--line)}
   aside.toc.open{display:block}
-  .search{width:150px}
-  .hero h1{font-size:27px}
 }
-@media (min-width:901px){ #tocBtn{display:none} }
+@media (max-width:720px){
+  .top-inner{flex-wrap:wrap;padding:10px 16px;gap:10px}
+  .brand{flex:1;font-size:15px}
+  .brand small{display:none}
+  .top-inner .sp{display:none}
+  .search{order:5;width:100%;flex-basis:100%}
+  .btn{padding:8px 12px;font-size:13.5px}
+  main p, main li{font-size:17px}
+  .quote{padding:16px 18px 16px 40px}
+  .quote::before{left:12px;font-size:44px}
+  table{font-size:14.5px;display:block;overflow-x:auto}
+  th,td{padding:9px 11px}
+}
+@media (min-width:961px){ #tocBtn{display:none} }
 @media print{ header.top,aside.toc,.chap-done{display:none} .layout{display:block} body{background:#fff} }
 </style>
 </head>
@@ -580,6 +627,8 @@ const onScroll = () => {
 document.addEventListener("scroll", onScroll, {passive:true}); onScroll();
 // Mục lục trên điện thoại
 const toc = document.getElementById("toc");
+const setHH = () => document.documentElement.style.setProperty("--hh", document.querySelector("header.top").offsetHeight+"px");
+setHH(); addEventListener("resize", setHH);
 document.getElementById("tocBtn").onclick = () => toc.classList.toggle("open");
 nav.addEventListener("click", () => toc.classList.remove("open"));
 // Tiến độ ôn
