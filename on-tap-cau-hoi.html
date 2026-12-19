@@ -161,10 +161,10 @@ h2{font-family:var(--display);text-transform:uppercase;letter-spacing:.03em;font
 .timer,.pill{font-variant-numeric:tabular-nums}
 .fc .face small{font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;font-size:14px}
 </style>
-<link rel="stylesheet" href="assets/doom.css?v=20261219b">
-<script src="assets/doom.js?v=20261219b" defer></script>
-<script src="assets/doom-fx.js?v=20261219b" defer></script>
-<script src="assets/doom-music.js?v=20261219b" defer></script>
+<link rel="stylesheet" href="assets/doom.css?v=20261219c">
+<script src="assets/doom.js?v=20261219c" defer></script>
+<script src="assets/doom-fx.js?v=20261219c" defer></script>
+<script src="assets/doom-music.js?v=20261219c" defer></script>
 </head>
 <body>
 <header class="top">
@@ -198,6 +198,7 @@ h2{font-family:var(--display);text-transform:uppercase;letter-spacing:.03em;font
       <label><input type="checkbox" id="optTimer"> Bấm giờ 50 phút</label>
       <label><input type="checkbox" id="optFx" checked> Hiệu ứng khi chọn đáp án</label>
       <label>Số câu (trộn ngẫu nhiên) <input type="number" id="optN" min="5" max="160" value="40" style="width:70px"></label>
+      <p class="fx-hint" id="fxHint" role="status" hidden></p>
     </div>
 
     <div class="notice">
@@ -579,11 +580,19 @@ function renderHome(){
   ["optShuffleQ","optShuffleA","optTimer","optFx"].forEach(id => { if(st[id]!=null) $("#"+id).checked = st[id]; });
   if (st.optMode) $("#optMode").value = st.optMode;
   if (st.optN) $("#optN").value = st.optN;
+  fxHint();
 }
 function saveSettings(){
   store.set("settings",{optShuffleQ:$("#optShuffleQ").checked,optShuffleA:$("#optShuffleA").checked,optTimer:$("#optTimer").checked,optFx:$("#optFx").checked,optMode:$("#optMode").value,optN:+$("#optN").value});
 }
 ["optShuffleQ","optShuffleA","optTimer","optFx","optMode","optN"].forEach(id => $("#"+id).addEventListener("change", saveSettings));
+function fxHint(){
+  const exam = $("#optMode").value==="exam", off = !$("#optFx").checked;
+  $("#fxHint").textContent = exam ? "Đang chọn hiện đáp án khi nộp bài, nên khuôn mặt giận dữ không hiện lúc trả lời sai (để không lộ đáp án). Chọn “ngay sau mỗi câu” để xem hiệu ứng."
+    : off ? "Hiệu ứng đang tắt. Đánh dấu “Hiệu ứng khi chọn đáp án” để hiện khuôn mặt giận dữ khi sai." : "";
+  $("#fxHint").hidden = !exam && !off;
+}
+["optFx","optMode"].forEach(id => $("#"+id).addEventListener("change", fxHint));
 
 /* ============ LÀM BÀI ============ */
 let state = null, timerId = null;

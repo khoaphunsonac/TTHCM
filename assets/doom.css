@@ -92,20 +92,20 @@ html,body{overflow-x:clip}
 
 /* ---- wrath overlay (wrong answer) ---- */
 .fx-wrath{position:fixed;inset:0;z-index:110;pointer-events:none;display:grid;place-items:center;opacity:0;visibility:hidden;
-  background:radial-gradient(60% 55% at 50% 50%,rgba(60,0,0,.55),rgba(255,30,20,.28) 60%,rgba(120,0,0,.75) 100%)}
-.fx-wrath.on{visibility:visible;animation:wr-bg 1.2s cubic-bezier(.16,1,.3,1) forwards}
+  background:radial-gradient(60% 55% at 50% 50%,rgba(26,0,0,.9),rgba(120,8,4,.82) 60%,rgba(70,0,0,.94) 100%)}
+.fx-wrath.on{visibility:visible;animation:wr-bg 2s cubic-bezier(.16,1,.3,1) forwards}
 .wrath-face{width:min(74vh,96vw,620px);height:auto;position:relative}
 .wrath-cracks{position:absolute;inset:0;width:100%;height:100%}
-.fx-wrath.on .wrath-cracks{animation:wr-crack 1.2s cubic-bezier(.16,1,.3,1) forwards}
-.fx-wrath.on .wf-crown g{animation:wr-crown 1.2s cubic-bezier(.16,1,.3,1) calc(var(--i)*18ms) both}
-.fx-wrath.on .wf-mouth{animation:wr-eyes 1.2s .08s steps(1) both}
-@keyframes wr-crack{0%{clip-path:circle(0 at 50% 50%);opacity:1}30%{clip-path:circle(75% at 50% 50%)}60%{opacity:.8}100%{clip-path:circle(75% at 50% 50%);opacity:0}}
-@keyframes wr-crown{0%{transform:translateY(60px);opacity:0}30%{transform:none;opacity:1}}
-.fx-wrath.on .wrath-face{animation:wr-face 1.2s cubic-bezier(.16,1,.3,1) forwards}
-.fx-wrath.on .wf-eyes{animation:wr-eyes 1.2s steps(1) forwards}
-@keyframes wr-bg{0%{opacity:0}10%{opacity:1}62%{opacity:.9}100%{opacity:0}}
-@keyframes wr-face{0%{transform:scale(1.25);filter:blur(10px)}22%{transform:scale(1);filter:blur(0)}100%{transform:scale(.97);filter:blur(2px)}}
-@keyframes wr-eyes{0%{opacity:.2}12%{opacity:1}16%{opacity:.4}20%{opacity:1}}
+.fx-wrath.on .wrath-cracks{animation:wr-crack 2s cubic-bezier(.16,1,.3,1) forwards}
+.fx-wrath.on .wf-crown g{animation:wr-crown 2s cubic-bezier(.16,1,.3,1) calc(var(--i)*18ms) both}
+.fx-wrath.on .wf-mouth{animation:wr-eyes 2s .08s steps(1) both}
+@keyframes wr-crack{0%{clip-path:circle(0 at 50% 50%)}18%,100%{clip-path:circle(75% at 50% 50%)}}
+@keyframes wr-crown{0%{transform:translateY(60px);opacity:0}18%,100%{transform:none;opacity:1}}
+.fx-wrath.on .wrath-face{animation:wr-face 2s cubic-bezier(.16,1,.3,1) forwards}
+.fx-wrath.on .wf-eyes{animation:wr-eyes 2s steps(1) forwards}
+@keyframes wr-bg{0%{opacity:0}6%,78%{opacity:1}100%{opacity:0}}
+@keyframes wr-face{0%{transform:scale(.6);opacity:0}9%{transform:scale(1.07);opacity:1}16%,78%{transform:none;opacity:1}100%{transform:scale(1.12);opacity:0}}
+@keyframes wr-eyes{0%{opacity:.2}8%{opacity:1}11%{opacity:.4}14%,100%{opacity:1}}
 .fx-shake{animation:fx-shake .42s cubic-bezier(.36,.07,.19,.97)}
 @keyframes fx-shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(5px)}30%,50%,70%{transform:translateX(-9px)}40%,60%{transform:translateX(9px)}}
 
@@ -122,7 +122,7 @@ html,body{overflow-x:clip}
 .scene .sc-sky{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;object-position:100% 50%;transform:translate(calc(var(--px)*-10px),calc(var(--py)*-6px)) scale(1.08);transition:transform 2.4s cubic-bezier(.16,1,.3,1)}
 .scene.in .sc-sky{transform:translate(calc(var(--px)*-10px),calc(var(--py)*-6px))}
 .scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.sc-fog{position:absolute;left:0;bottom:0;width:200%;height:62%;background:url(img/fog.webp?v=20261219b) 0 100%/50% 100% repeat-x;opacity:.16;mix-blend-mode:screen;animation:sc-fog 70s linear infinite}
+.sc-fog{position:absolute;left:0;bottom:0;width:200%;height:62%;background:url(img/fog.webp?v=20261219c) 0 100%/50% 100% repeat-x;opacity:.16;mix-blend-mode:screen;animation:sc-fog 70s linear infinite}
 @keyframes sc-fog{to{transform:translateX(-50%)}}
 .scene .px{transition:transform .5s cubic-bezier(.16,1,.3,1)}
 .scene .p1{transform:translate(calc(var(--px)*6px),0)}
@@ -241,3 +241,4 @@ a.pane:hover:not(.lit){--gl:.3}
 .motion-btn{position:fixed;left:16px;bottom:16px;z-index:80;font:500 14px/1.3 "Be Vietnam Pro",system-ui,sans-serif;padding:10px 14px;border-radius:11px;border:1px solid var(--accent);background:var(--paper);color:var(--ink);cursor:pointer;box-shadow:0 12px 28px -14px rgba(0,0,0,.7)}
 .motion-btn:hover{background:var(--accent-soft)}
 @media (max-width:640px){.music-on .motion-btn{bottom:262px}}
+.fx-hint{flex-basis:100%;margin:0;font-size:14px;line-height:1.5;color:var(--warn)}
