@@ -34,7 +34,9 @@ Built from the owner's own collection of past exams (HK203, HK222, HK231, HK232,
 
 ## Capabilities and Constraints
 
-- Plain static HTML/CSS/JS, no build step, no runtime dependencies; fonts and decor are self-hosted in the repo (`fonts/`, `assets/`).
+- Plain static HTML/CSS/JS, no build step; fonts and decor are self-hosted in the repo (`fonts/`, `assets/`). The only runtime third party is the YouTube player, loaded when the visitor turns music on.
+- Exam: 13:00 on 21/12/2026 (UTC+7), set as `EXAM` in `assets/doom-clock.js`.
+- Background music is the official YouTube video `_e2zsZGYQ_g`, looped, off by default, played in a visible embedded player. Never store the audio file in the repo.
 - **Grading authority: the reference answer key that came with the exam.** Where a key exists (currently only HK232, mã 4858), the quiz grades by that key; where the textbook disagrees, the explanation notes the textbook's answer. Exams without a key fall back to answers derived from the textbook, flagged "Chưa chắc" when the textbook is not explicit.
   - HK232: 26/40 questions where the key differs from the textbook are graded by the key; each shows a "Giáo trình chọn …" tag with the textbook's evidence. Data keeps the textbook answer in column 3 and the key as flag `k:X`.
 - The copyrighted textbook PDF and the exam files must never be published; `.gitignore` excludes `*.pdf` and `Đề mẫu/`.

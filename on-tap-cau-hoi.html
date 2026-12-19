@@ -163,6 +163,7 @@ h2{font-family:var(--display);text-transform:uppercase;letter-spacing:.03em;font
 <link rel="stylesheet" href="assets/doom.css">
 <script src="assets/doom.js" defer></script>
 <script src="assets/doom-fx.js" defer></script>
+<script src="assets/doom-music.js" defer></script>
 </head>
 <body>
 <header class="top">
@@ -615,12 +616,14 @@ function startTimer(){
   const tick = () => {
     const s = Math.floor((Date.now()-state.t0)/1000);
     if (state.limit){ const left = state.limit - s; if (left<=0){ el.textContent="00:00"; submit(); return; }
-      el.textContent = fmt(left); el.style.color = left<300 ? "var(--bad)" : ""; }
-    else el.textContent = fmt(s);
+      el.textContent = fmt(left); el.style.color = left<=300 ? "var(--bad)" : "";
+      document.documentElement.classList.toggle("time-crit", left<=300);
+      if (left<=300 && left%10===0){ el.classList.add("glitch"); setTimeout(()=>el.classList.remove("glitch"), 480); } }
+    else { el.textContent = fmt(s); el.style.color = ""; }
   };
   tick(); timerId = setInterval(tick, 1000);
 }
-function stopTimer(){ if (timerId) clearInterval(timerId); timerId=null; }
+function stopTimer(){ if (timerId) clearInterval(timerId); timerId=null; document.documentElement.classList.remove("time-crit"); }
 const fmt = s => String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
 
 function renderQ(){
