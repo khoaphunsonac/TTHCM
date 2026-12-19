@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ôn thi Tư tưởng Hồ Chí Minh</title>
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("tthcm:theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("tthcm:theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-:root{--bg:#f6f7fb;--paper:#fff;--ink:#1d2433;--muted:#5d6678;--line:#dfe3ec;--accent:#2f5bd3;color-scheme:light}
-[data-theme=dark]{--bg:#11151d;--paper:#1a202b;--ink:#e6e9f0;--muted:#a3acbd;--line:#2d3544;--accent:#7c9cff;color-scheme:dark}
+:root{--bg:#e9eeeb;--paper:#f8faf9;--ink:#0d1511;--ink-2:#2c3a33;--muted:#53625a;--line:#cbd5cf;--accent:#0c7a45;--accent-soft:#d5ecdf;--on-accent:#fff;--glow:color-mix(in srgb,var(--accent) 10%,transparent);--display:"Barlow Condensed", "Be Vietnam Pro", sans-serif;color-scheme:light}
+[data-theme=dark]{--bg:#07090a;--paper:#0f1412;--ink:#e3ebe6;--ink-2:#bfcac3;--muted:#8c9a92;--line:#2e3d35;--accent:#3ee08f;--accent-soft:#0f2a1d;--on-accent:#03130a;--glow:color-mix(in srgb,var(--accent) 18%,transparent);color-scheme:dark}
 .theme-btn{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink-2,var(--ink));cursor:pointer;transition:border-color .15s,color .15s}
 .theme-btn:hover{border-color:var(--accent);color:var(--accent)}
 [data-theme=dark] .theme-btn svg{transform:rotate(180deg)}
@@ -24,6 +24,11 @@ a.card{display:block;text-decoration:none;color:inherit;background:var(--paper);
 a.card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 10px 24px -16px rgba(29,36,51,.35)}
 a.card b{display:block;font-size:19px;margin-bottom:6px;color:var(--accent)}
 a.card span{color:var(--muted);font-size:15px}
+body{background-image:radial-gradient(900px 500px at 50% 20%,var(--glow),transparent 70%)}
+::selection{background:var(--accent);color:var(--on-accent)}
+h1{font-family:var(--display);text-transform:uppercase;font-size:clamp(44px,7vw,72px);line-height:.98;letter-spacing:.005em;text-wrap:balance;margin-bottom:18px}
+a.card b{font-family:var(--display);text-transform:uppercase;letter-spacing:.04em;font-size:24px}
+a.card:hover{box-shadow:0 0 0 1px var(--accent),0 14px 34px -14px color-mix(in srgb,var(--accent) 50%,transparent)}
 </style>
 </head>
 <body>
