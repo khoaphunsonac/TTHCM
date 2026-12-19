@@ -38,7 +38,7 @@ Built from the owner's own collection of past exams (HK203, HK222, HK231, HK232,
 - Exam: 13:00 on 21/12/2026 (UTC+7), set as `EXAM` in `assets/doom-clock.js`.
 - Background music is the official YouTube video `_e2zsZGYQ_g`, looped, off by default, played in a visible embedded player. Never store the audio file in the repo.
 - **Grading authority: the textbook (Giáo trình Bộ GD&ĐT, 2021).** Every exam is graded by the textbook, including HK232 (mã 4858), whose reference key the owner judged wrong in places (changed 19/12/2026). Answers the textbook does not state explicitly are flagged "Chưa chắc".
-  - HK232: the reference key differs from the textbook in 26/40 questions; each keeps a tag showing what the key chose, plus the textbook's evidence. Data keeps the textbook answer in column 3 (graded) and the key's choice as flag `k:X` (display only).
+  - HK232: the reference key differs from the textbook in 27/40 questions; each keeps a tag showing what the key chose, plus the textbook's evidence. Data keeps the textbook answer in column 3 (graded) and the key's choice as flag `k:X` (display only).
 - The copyrighted textbook PDF and the exam files must never be published; `.gitignore` excludes `*.pdf` and `Đề mẫu/`.
 - Content is Vietnamese; all type and UI must render Vietnamese diacritics correctly, including uppercase.
 
