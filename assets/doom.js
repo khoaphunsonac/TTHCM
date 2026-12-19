@@ -22,3 +22,18 @@ function tick(){if(!run)return;ctx.clearRect(0,0,W,H);ctx.fillStyle=c;ctx.shadow
  requestAnimationFrame(tick);}
 requestAnimationFrame(tick);
 })();
+/* press ripple + spark burst for every control */
+(function(){
+var SEL=".btn,.tab,.exam-btn,.opt,.dot,.theme-btn,a.card,.chap-done";
+var RM=matchMedia("(prefers-reduced-motion: reduce)");
+document.addEventListener("pointerdown",function(e){
+  var el=e.target.closest&&e.target.closest(SEL); if(!el||el.disabled||el.hasAttribute("disabled"))return;
+  var r=el.getBoundingClientRect(),rp=document.createElement("span");rp.className="fx-ripple";
+  rp.style.left=(e.clientX-r.left)+"px";rp.style.top=(e.clientY-r.top)+"px";rp.style.setProperty("--s",Math.ceil(Math.hypot(r.width,r.height)/6));
+  el.appendChild(rp);setTimeout(function(){rp.remove();},650);
+  if(RM.matches||!el.matches(".btn:not(.ghost),.exam-btn,a.card"))return;
+  for(var i=0;i<8;i++){var s=document.createElement("span");s.className="fx-spark"+(i%3?"":" hot");s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";document.body.appendChild(s);
+    var a=Math.random()*6.283,d=24+Math.random()*46;
+    s.animate([{transform:"translate(-50%,-50%) scale(1)",opacity:1},{transform:"translate(calc(-50% + "+Math.cos(a)*d+"px),calc(-50% + "+Math.sin(a)*d+"px)) scale(.1)",opacity:0}],{duration:420+Math.random()*260,easing:"cubic-bezier(.16,1,.3,1)"}).onfinish=(function(n){return function(){n.remove();};})(s);}
+},{passive:true});
+})();

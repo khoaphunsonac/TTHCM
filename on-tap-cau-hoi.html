@@ -162,6 +162,7 @@ h2{font-family:var(--display);text-transform:uppercase;letter-spacing:.03em;font
 </style>
 <link rel="stylesheet" href="assets/doom.css">
 <script src="assets/doom.js" defer></script>
+<script src="assets/doom-fx.js" defer></script>
 </head>
 <body>
 <header class="top">
@@ -193,6 +194,7 @@ h2{font-family:var(--display);text-transform:uppercase;letter-spacing:.03em;font
           <option value="exam">khi nộp bài (như thi thật)</option>
         </select></label>
       <label><input type="checkbox" id="optTimer"> Bấm giờ 50 phút</label>
+      <label><input type="checkbox" id="optFx" checked> Hiệu ứng khi chọn đáp án</label>
       <label>Số câu (trộn ngẫu nhiên) <input type="number" id="optN" min="5" max="160" value="40" style="width:70px"></label>
     </div>
 
@@ -233,6 +235,7 @@ h2{font-family:var(--display);text-transform:uppercase;letter-spacing:.03em;font
   <!-- RESULT -->
   <section id="v-result" class="hidden">
     <div class="card">
+      <div id="rScene"></div>
       <div class="score"><span class="big" id="rScore"></span><span id="rDetail"></span></div>
       <div class="row" style="margin:16px 0 6px">
         <button class="btn" id="rRetry">Làm lại đề này</button>
@@ -547,6 +550,7 @@ const byUid = Object.fromEntries(ALLQ.map(q=>[q.uid,q]));
 /* ============ ĐIỀU HƯỚNG ============ */
 const views = ["home","quiz","result","flash","bank"];
 function show(v){
+  if (window.DoomFX && v!=="quiz" && v!=="result") DoomFX.mood(null);
   views.forEach(x => $("#v-"+x).classList.toggle("hidden", x!==v));
   document.querySelectorAll(".tab[data-view]").forEach(t => t.setAttribute("aria-selected", t.dataset.view===v || (v==="quiz"||v==="result") && t.dataset.view==="home" ? "true":"false"));
   window.scrollTo({top:0});
@@ -569,14 +573,14 @@ function renderHome(){
   $("#examGrid").querySelectorAll(".exam-btn").forEach(b => b.onclick = () => { if(!b.disabled) start(b.dataset.exam); });
   // settings persist
   const st = store.get("settings",{});
-  ["optShuffleQ","optShuffleA","optTimer"].forEach(id => { if(st[id]!=null) $("#"+id).checked = st[id]; });
+  ["optShuffleQ","optShuffleA","optTimer","optFx"].forEach(id => { if(st[id]!=null) $("#"+id).checked = st[id]; });
   if (st.optMode) $("#optMode").value = st.optMode;
   if (st.optN) $("#optN").value = st.optN;
 }
 function saveSettings(){
-  store.set("settings",{optShuffleQ:$("#optShuffleQ").checked,optShuffleA:$("#optShuffleA").checked,optTimer:$("#optTimer").checked,optMode:$("#optMode").value,optN:+$("#optN").value});
+  store.set("settings",{optShuffleQ:$("#optShuffleQ").checked,optShuffleA:$("#optShuffleA").checked,optTimer:$("#optTimer").checked,optFx:$("#optFx").checked,optMode:$("#optMode").value,optN:+$("#optN").value});
 }
-["optShuffleQ","optShuffleA","optTimer","optMode","optN"].forEach(id => $("#"+id).addEventListener("change", saveSettings));
+["optShuffleQ","optShuffleA","optTimer","optFx","optMode","optN"].forEach(id => $("#"+id).addEventListener("change", saveSettings));
 
 /* ============ LÀM BÀI ============ */
 let state = null, timerId = null;
@@ -644,6 +648,7 @@ function renderQ(){
     return `<button class="${c}" data-k="${k}">${k+1}</button>`;
   }).join("");
   $("#qDots").querySelectorAll(".dot").forEach(d => d.onclick = () => { state.i=+d.dataset.k; renderQ(); });
+  if (window.DoomFX) DoomFX.mood(revealed && state.mode==="instant" && it.pick!==null ? (it.pick===q.ans?"good":"bad") : null);
 }
 const quoteOpt = t => /^[“"]/.test(t) ? t : "“"+t+"”";
 function explainHTML(q, it){
@@ -660,6 +665,10 @@ function choose(oi){
   it.pick = oi;
   if (state.mode==="instant") trackWrong(it);
   renderQ();
+  if (state.mode==="instant" && window.DoomFX){
+    if (oi===it.q.ans){ const el=$("#qOpts .opt.ok"); if(el) el.classList.add("fx-pop"); DoomFX.triumph(el); }
+    else DoomFX.wrath($("#v-quiz .card"));
+  }
   if (state.mode==="exam" && state.i < state.items.length-1) setTimeout(()=>{ state.i++; renderQ(); }, 160);
 }
 function trackWrong(it){
@@ -687,6 +696,7 @@ function submit(){
   $("#rScore").textContent = score.toLocaleString("vi-VN")+" điểm";
   $("#rDetail").innerHTML = `<b>${right}/${total}</b> câu đúng · ${total-right-state.items.filter(x=>x.pick===null).length} sai · ${state.items.filter(x=>x.pick===null).length} bỏ trống · ${fmt(secs)}`;
   renderReview(); show("result");
+  if (window.DoomFX) DoomFX.scene($("#rScene"), score);
 }
 function renderReview(){
   const f = document.querySelector('input[name="rf"]:checked').value;
