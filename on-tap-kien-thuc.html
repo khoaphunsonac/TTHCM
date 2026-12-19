@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập kiến thức Tư tưởng Hồ Chí Minh</title>
+<style>
+:root{
+  --bg:#f6f3ee; --paper:#fffdf9; --ink:#1f1a17; --muted:#6b625b; --line:#e4ddd3;
+  --accent:#a3261c; --accent-soft:#f6e3df; --gold:#9a6700; --gold-soft:#fff3d1; --ok:#1d7a46; --ok-soft:#dff2e6;
+  --font: "Segoe UI", "Be Vietnam Pro", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#171412; --paper:#211d1a; --ink:#f1ebe4; --muted:#a59a90; --line:#3a332d;
+    --accent:#e0675a; --accent-soft:#3b221f; --gold:#e3b341; --gold-soft:#3a2f12; --ok:#4cc184; --ok-soft:#173226; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16.5px;line-height:1.62}
+a{color:var(--accent)}
+header.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-inner{max-width:1240px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:14px}
+.brand{font-weight:700}
+.brand small{display:block;color:var(--muted);font-weight:500;font-size:12.5px}
+.top-inner .sp{flex:1}
+.search{font:inherit;font-size:14.5px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);width:240px}
+.btn{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 13px;border-radius:999px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.layout{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:34px;padding:26px 22px 80px}
+aside.toc{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;padding-right:6px;font-size:14.5px}
+.toc h4{margin:0 0 8px;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.toc a{display:block;color:var(--ink);text-decoration:none;padding:5px 10px;border-radius:8px;border-left:2px solid transparent}
+.toc a.sub{padding-left:24px;color:var(--muted);font-size:14px}
+.toc a:hover{background:var(--paper)}
+.toc a.active{border-left-color:var(--accent);background:var(--paper);color:var(--accent)}
+.progress-box{margin-top:16px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-size:13.5px}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+main{min-width:0}
+.hero{padding:6px 0 18px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.hero h1{font-size:34px;line-height:1.2;margin:0 0 8px;letter-spacing:-.3px}
+.hero p{color:var(--muted);margin:0;max-width:760px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+section.chap{margin:0 0 46px}
+.chap-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.chap-num{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+.chap h2{font-size:26px;line-height:1.25;margin:0}
+.chap-sum{color:var(--muted);margin:4px 0 18px}
+.chap-done{margin-left:auto;font-size:13.5px;display:flex;gap:6px;align-items:center;white-space:nowrap;cursor:pointer}
+h3{font-size:19px;margin:26px 0 10px;padding-top:4px}
+h4{font-size:16.5px;margin:18px 0 6px}
+p{margin:8px 0}
+ul,ol{margin:6px 0 10px;padding-left:22px}
+li{margin:3px 0}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.quote{border-left:4px solid var(--accent);background:var(--paper);padding:12px 16px;border-radius:0 12px 12px 0;margin:12px 0;font-style:italic}
+.quote cite{display:block;font-style:normal;color:var(--muted);font-size:13.5px;margin-top:4px}
+.trap{background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);border-radius:12px;padding:12px 16px;margin:12px 0;font-size:15.5px}
+.trap::before{content:"Bẫy đề";display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--gold);margin-right:8px}
+.key{background:var(--accent-soft);color:var(--accent);padding:0 5px;border-radius:5px;font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0}
+.mini{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.mini b{display:block;margin-bottom:4px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;background:var(--paper);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:color-mix(in srgb,var(--line) 50%,var(--paper));font-size:13.5px}
+tr:last-child td{border-bottom:none}
+.timeline{position:relative;margin:14px 0;padding-left:22px;border-left:2px solid var(--line)}
+.timeline .ev{position:relative;margin:0 0 14px}
+.timeline .ev::before{content:"";position:absolute;left:-29px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+.timeline .ev b{color:var(--accent)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.flow span{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:6px 11px;font-weight:600;font-size:14.5px}
+.flow i{font-style:normal;color:var(--muted)}
+details.recall{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:0 16px}
+details.recall summary{cursor:pointer;padding:12px 0;font-weight:600}
+details.recall[open]{padding-bottom:12px}
+mark{background:#ffe58a;color:#1f1a17;border-radius:3px}
+.hidden-by-search{display:none!important}
+.muted{color:var(--muted)}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  aside.toc{position:fixed;inset:60px 0 0 0;background:var(--bg);z-index:25;padding:18px 22px;max-height:none;display:none}
+  aside.toc.open{display:block}
+  .search{width:150px}
+  .hero h1{font-size:27px}
+}
+@media (min-width:901px){ #tocBtn{display:none} }
+@media print{ header.top,aside.toc,.chap-done{display:none} .layout{display:block} body{background:#fff} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <button class="btn" id="tocBtn">Mục lục</button>
+    <div class="brand">Ôn tập Tư tưởng Hồ Chí Minh<small>Tóm tắt theo giáo trình Bộ GD&ĐT (2021) · có ghi chú các bẫy hay gặp trong đề</small></div>
+    <div class="sp"></div>
+    <input class="search" id="q" placeholder="Tìm (gõ không dấu cũng được)…">
+    <a class="btn dark" href="on-tap-cau-hoi.html">Luyện đề →</a>
+  </div>
+</header>
+
+<div class="layout">
+<aside class="toc" id="toc">
+  <h4>Mục lục</h4>
+  <nav id="tocNav"></nav>
+  <div class="progress-box">Đã ôn <b id="doneN">0</b>/6 chương<div class="bar"><i id="doneBar"></i></div></div>
+</aside>
+
+<main id="content">
+<div class="hero">
+  <h1>Ôn tập kiến thức trọng tâm</h1>
+  <p>Tóm tắt 6 chương của giáo trình, tập trung vào những ý các đề cuối kỳ (HK203, HK222, HK231, HK232, HK241) hay hỏi. Ô vàng <b>“Bẫy đề”</b> ghi lại các phương án nhiễu thường gặp trong đề. Đề thi trắc nghiệm hay hỏi đúng nguyên văn từng cụm từ, nên nhớ kỹ các <span class="key">từ khóa tô đỏ</span>.</p>
+  <div class="chips"><span class="chip">40 câu · 50 phút · không dùng tài liệu</span><span class="chip">Chương 3, 4, 5 chiếm phần lớn đề</span><span class="chip">Chương 2: cơ sở hình thành, câu nói, nhân vật</span></div>
+</div>
+
+<!-- ================= CHƯƠNG 1 ================= -->
+<section class="chap" id="c1" data-chap="1">
+  <div class="chap-head"><span class="chap-num">Chương 1</span><h2>Khái niệm, đối tượng, phương pháp nghiên cứu</h2><label class="chap-done"><input type="checkbox"> Đã ôn</label></div>
+  <p class="chap-sum">Ít câu hỏi trực tiếp, nhưng cần nắm định nghĩa của Đảng.</p>
+
+  <h3 id="c1-1">Khái niệm tư tưởng Hồ Chí Minh (Đại hội XI, 2011)</h3>
+  <div class="quote">Tư tưởng Hồ Chí Minh là một hệ thống quan điểm toàn diện và sâu sắc về những vấn đề cơ bản của cách mạng Việt Nam, kết quả của sự vận dụng và phát triển sáng tạo chủ nghĩa Mác – Lênin vào điều kiện cụ thể của nước ta, kế thừa và phát triển các giá trị truyền thống tốt đẹp của dân tộc, tiếp thu tinh hoa văn hóa nhân loại; là tài sản tinh thần vô cùng to lớn và quý giá của Đảng và dân tộc ta, mãi mãi soi đường cho sự nghiệp cách mạng của nhân dân ta giành thắng lợi.</div>
+  <ul>
+    <li><b>Bản chất:</b> cách mạng, khoa học. <b>Nguồn gốc:</b> chủ nghĩa Mác – Lênin + truyền thống dân tộc + tinh hoa nhân loại.</li>
+    <li><b>Nội dung cốt lõi:</b> độc lập dân tộc gắn liền với chủ nghĩa xã hội; giải phóng dân tộc, giải phóng giai cấp, giải phóng con người.</li>
+    <li><b>Phương pháp luận:</b> thống nhất tính đảng và tính khoa học; lý luận gắn với thực tiễn; lịch sử – cụ thể; toàn diện và hệ thống; kế thừa và phát triển.</li>
+  </ul>
+</section>
+
+<!-- ================= CHƯƠNG 2 ================= -->
+<section class="chap" id="c2" data-chap="2">
+  <div class="chap-head"><span class="chap-num">Chương 2</span><h2>Cơ sở, quá trình hình thành và phát triển</h2><label class="chap-done"><input type="checkbox"> Đã ôn</label></div>
+  <p class="chap-sum">Chương này hay ra câu hỏi về nhân vật, câu nói, mốc thời gian và “ảnh hưởng từ đâu”.</p>
+
+  <h3 id="c2-1">1. Cơ sở thực tiễn</h3>
+  <h4>Việt Nam cuối thế kỷ XIX – đầu thế kỷ XX</h4>
+  <ul>
+    <li>1858 Pháp xâm lược; triều Nguyễn ký các hiệp ước đầu hàng.</li>
+    <li>Phong trào yêu nước theo <b>ý thức hệ phong kiến</b> (Cần Vương, do sĩ phu lãnh đạo), tất cả là <span class="key">khởi nghĩa vũ trang</span> và đều thất bại:
+      <div class="grid2">
+        <div class="mini"><b>Miền Nam</b>Trương Định, Nguyễn Trung Trực</div>
+        <div class="mini"><b>Miền Trung</b>Trần Tấn, Đặng Như Mai, Phan Đình Phùng</div>
+        <div class="mini"><b>Miền Bắc</b>Nguyễn Thiện Thuật, Phạm Bành – Đinh Công Tráng, Nguyễn Quang Bích, Hoàng Hoa Thám</div>
+      </div></li>
+    <li><span class="key">Sau khi hoàn thành căn bản việc bình định Việt Nam về mặt quân sự</span>, Pháp khai thác thuộc địa mạnh mẽ, từng bước biến nước ta thành nước <b>“thuộc địa và phong kiến”</b> (thuật ngữ của Hồ Chí Minh trong <i>Thường thức chính trị</i>).</li>
+    <li>Biến đổi xã hội: vẫn duy trì nền nông nghiệp lạc hậu (~95% dân số là nông dân); <span class="key">giai cấp địa chủ được bổ sung, tăng cường</span> thêm điền chủ người Pháp, người nước ngoài; xuất hiện giai cấp mới: <b>công nhân, tư sản, tiểu tư sản thành thị</b>.</li>
+    <li>Mâu thuẫn: cũ (nông dân – địa chủ) + mới (công nhân – tư sản; <b>toàn thể nhân dân VN – thực dân Pháp</b>).</li>
+    <li>Phong trào theo <b>khuynh hướng dân chủ tư sản</b>: Đông Du (Phan Bội Châu, 1905–1909), Duy Tân (Phan Châu Trinh, 1906–1908), Đông Kinh nghĩa thục (1907), chống thuế Trung Kỳ (1908) → thất bại. Nguyên nhân sâu xa: tư sản VN non yếu; trực tiếp: chưa có đường lối, phương pháp đúng → <b>khủng hoảng đường lối cứu nước</b>.</li>
+    <li>Giai cấp công nhân VN chịu 3 tầng áp bức (thực dân, tư bản, phong kiến). Hình thức đấu tranh: <span class="key">thô sơ (đốt lán trại, bỏ trốn tập thể)</span> → đình công, bãi công. Hồ Chí Minh: <i>“Chỉ có giai cấp công nhân là dũng cảm nhất, cách mạng nhất, luôn luôn gan góc đương đầu với bọn đế quốc thực dân.”</i></li>
+  </ul>
+  <div class="trap">“Hình thức đấu tranh <b>ban đầu</b> của công nhân” → <b>bỏ trốn tập thể</b>, không phải bãi công. “Nét mới của nông nghiệp” → <b>địa chủ tăng về số lượng</b>; mâu thuẫn nông dân – địa chủ là mâu thuẫn <i>cũ</i>; công nhân, tiểu tư sản <i>thành thị</i> không thuộc nông nghiệp.</div>
+
+  <h4>Thế giới</h4>
+  <ul>
+    <li>CNTB chuyển sang giai đoạn đế quốc; phần lớn châu Á, châu Phi, Mỹ Latinh thành thuộc địa. Ba mâu thuẫn: tư sản – vô sản; đế quốc – đế quốc; thuộc địa – đế quốc.</li>
+    <li><b>Cách mạng Tháng Mười Nga 1917</b> mở ra thời đại quá độ từ CNTB lên CNXH, <span class="key">mở ra con đường giải phóng cho các dân tộc bị áp bức</span>.</li>
+    <li><b>2/3/1919 Quốc tế Cộng sản</b> ra đời ở Mátxcơva: <span class="key">đẩy mạnh truyền bá chủ nghĩa Mác – Lênin</span> và kinh nghiệm CM Tháng Mười → thúc đẩy sự ra đời của các đảng cộng sản ở nhiều nước.</li>
+  </ul>
+
+  <h3 id="c2-2">2. Cơ sở lý luận</h3>
+  <h4>a) Truyền thống dân tộc</h4>
+  <p><span class="key">Chủ nghĩa yêu nước</span> là giá trị xuyên suốt, là nền tảng tư tưởng, điểm xuất phát và động lực thúc đẩy Hồ Chí Minh ra đi tìm đường cứu nước. Ngoài ra: đoàn kết, nhân ái, khoan dung, hòa hiếu, cần cù, dũng cảm, sáng tạo, lạc quan.</p>
+  <h4>b) Tinh hoa văn hóa phương Đông</h4>
+  <table>
+    <tr><th style="width:22%">Nguồn</th><th>Hồ Chí Minh kế thừa</th></tr>
+    <tr><td><b>Nho giáo</b></td><td>Xã hội lý tưởng (công bằng, bác ái, nhân, nghĩa, trí, dũng, tín, liêm), thế giới đại đồng; <span class="key">tinh thần trọng đạo đức, tu dưỡng rèn luyện đạo đức</span>; nhân trị, đức trị.<br><i>“Tuy Khổng Tử là phong kiến… nhưng những điều hay trong đó thì chúng ta nên học.”</i></td></tr>
+    <tr><td><b>Phật giáo</b></td><td>Từ bi, vị tha, yêu thương con người, làm việc thiện; <span class="key">đề cao quyền bình đẳng</span> của con người; sống hòa đồng, gắn bó với đất nước. Thư gửi Hội Phật tử (1947): <i>“Nay đồng bào ta đại đoàn kết, hy sinh của cải xương máu, kháng chiến đến cùng… thế là chúng ta làm theo lòng đại từ đại bi của Đức Phật Thích Ca.”</i></td></tr>
+    <tr><td><b>Lão giáo (Đạo giáo)</b></td><td><span class="key">Sống gắn bó, hòa đồng với thiên nhiên, bảo vệ môi trường</span> (Tết trồng cây); thoát khỏi ràng buộc danh lợi; <span class="key">cần, kiệm, liêm, chính, chí công vô tư</span>; hành động theo đạo lý.</td></tr>
+    <tr><td>Khác</td><td>Mặc Tử, Hàn Phi Tử, Quản Tử; chủ nghĩa Gandhi; <b>chủ nghĩa Tam dân của Tôn Trung Sơn</b> (dân tộc độc lập – dân quyền tự do – dân sinh hạnh phúc).</td></tr>
+  </table>
+  <div class="trap">“Làm trâu ngựa, làm tôi tớ trung thành của nhân dân” <b>không</b> phải câu chứng minh ảnh hưởng Phật giáo; câu chứng minh ảnh hưởng Phật giáo là câu “đồng bào ta đại đoàn kết, hy sinh của cải xương máu…”. “Cần kiệm liêm chính” và “gắn bó thiên nhiên” là <b>Lão Tử</b>.</div>
+
+  <h4>c) Tinh hoa văn hóa phương Tây</h4>
+  <ul>
+    <li>1905 (Trường Tiểu học Pháp – bản xứ, Vinh): biết khẩu hiệu <b>Tự do – Bình đẳng – Bác ái</b>.</li>
+    <li>Kế thừa nhân quyền, dân quyền trong <b>Tuyên ngôn độc lập Mỹ 1776</b> và <b>Tuyên ngôn nhân quyền và dân quyền Pháp 1791</b>.</li>
+    <li>Nghiên cứu các nhà khai sáng: <b>Vônte, Rútxô, Môngtétxkiơ</b>.</li>
+    <li>Đọc văn học: Shakespeare (tiếng Anh), Lỗ Tấn (tiếng Trung), Hugo, Zola (tiếng Pháp). <span class="key">Anatole France và Léon Tolstoi</span> “có thể nói là những người <b>đỡ đầu văn học</b>” cho Hồ Chí Minh.</li>
+    <li>Sống, học tập, hoạt động ở <b>gần 30 nước</b>.</li>
+  </ul>
+
+  <h4>d) Chủ nghĩa Mác – Lênin – tiền đề lý luận quan trọng nhất, có vai trò quyết định</h4>
+  <div class="quote">“Bây giờ học thuyết nhiều, chủ nghĩa nhiều, nhưng chủ nghĩa chân chính nhất, chắc chắn nhất, cách mạng nhất là chủ nghĩa Lênin.”<cite>Đường cách mệnh, 1927 · nhớ thứ tự: CHÂN – CHẮC – CÁCH</cite></div>
+  <div class="quote">“Học thuyết Khổng Tử có ưu điểm là sự <b>tu dưỡng đạo đức cá nhân</b>. Tôn giáo Giêsu có ưu điểm là <b>lòng nhân ái cao cả</b>. Chủ nghĩa Mác có ưu điểm là <b>phương pháp làm việc biện chứng</b>. Chủ nghĩa Tôn Dật Tiên có ưu điểm là <b>chính sách của nó phù hợp với điều kiện nước ta</b>… Họ đều muốn <b>mưu hạnh phúc cho loài người, mưu phúc lợi cho xã hội</b>.”</div>
+  <ul>
+    <li>Lênin: <i>“Người ta chỉ có thể trở thành người cộng sản khi biết làm giàu trí óc của mình bằng sự hiểu biết tất cả những kho tàng tri thức mà nhân loại đã tạo ra.”</i></li>
+    <li>Câu <i>“Chỉ có những người cách mạng chân chính mới thu thái được những điều hiểu biết quý báu của các đời trước để lại”</i> là lời <b>Lênin</b> dạy (Hồ Chí Minh dẫn lại).</li>
+    <li>Chủ nghĩa Mác – Lênin khiến Người <span class="key">vượt hẳn lên phía trước so với những người yêu nước cùng thời</span>.</li>
+  </ul>
+
+  <h3 id="c2-3">3. Nhân tố chủ quan</h3>
+  <div class="grid2">
+    <div class="mini"><b>Phẩm chất</b>Lý tưởng cao cả, hoài bão cứu nước; ý chí, nghị lực to lớn; <b>bản lĩnh tư duy độc lập, tự chủ, sáng tạo, giàu tính phê phán</b>; tầm nhìn chiến lược, đưa CMVN vào dòng chảy chung của cách mạng thế giới; năng lực tổng kết, dự báo; suốt đời tận trung với nước, tận hiếu với dân.</div>
+    <div class="mini"><b>Tài năng hoạt động, tổng kết thực tiễn</b>Vốn sống, thực tiễn phong phú, phi thường. Hiểu sâu CNĐQ <span class="key">không chỉ qua tài liệu, sách, báo, radio mà còn qua cuộc sống, hoạt động thực tiễn tại các cường quốc đế quốc</span>, xác định rõ bản chất, thủ đoạn của CNĐQ. <b>Nhà tổ chức vĩ đại</b>: tham gia sáng lập ĐCS Pháp; <span class="key">chuẩn bị về nhiều mặt cho sự ra đời của ĐCSVN</span>; sáng lập Mặt trận, Quân đội; khai sinh Nhà nước kiểu mới.</div>
+  </div>
+
+  <h3 id="c2-4">4. Quá trình hình thành (5 thời kỳ)</h3>
+  <div class="timeline">
+    <div class="ev"><b>Trước 1911: hình thành tư tưởng yêu nước và chí hướng tìm đường cứu nước mới.</b> Sinh 19/5/1890 (Nguyễn Sinh Cung → Nguyễn Tất Thành). Cha: Nguyễn Sinh Sắc (“Quan trường là nô lệ trong những người nô lệ”); mẹ: Hoàng Thị Loan. Tham gia chống thuế Trung Kỳ 1908; dạy Trường Dục Thanh (Phan Thiết) 1910. Không đi theo con đường của các bậc tiền bối. <b>5/6/1911</b> ra đi tìm đường cứu nước.</div>
+    <div class="ev"><b>1911–1920: hình thành tư tưởng cứu nước theo con đường cách mạng vô sản.</b> Nhận thức: nhân dân lao động các nước là bạn, CNĐQ ở đâu cũng là kẻ thù. 1919 vào Đảng Xã hội Pháp; <b>18/6/1919 gửi Yêu sách của nhân dân An Nam</b> tới Hội nghị Vécxây (8 điểm, 2 nội dung: <span class="key">bình đẳng về mặt pháp lý</span> và <span class="key">các quyền tự do, dân chủ</span> của người dân Đông Dương). <b>7/1920</b> đọc Sơ thảo luận cương của Lênin. <b>12/1920</b> Đại hội Tua: tán thành QTCS, tham gia sáng lập ĐCS Pháp → người cộng sản VN đầu tiên.</div>
+    <div class="ev"><b>1920–1930: hình thành những nội dung cơ bản tư tưởng về cách mạng VN.</b> 1921 Hội Liên hiệp thuộc địa; 1922 báo <i>Le Paria</i>; 1925 <i>Bản án chế độ thực dân Pháp</i> (Pari); 6/1925 Hội VN Cách mạng Thanh niên, báo <i>Thanh niên</i>; 1927 <i>Đường cách mệnh</i>; đầu 1930 hợp nhất các tổ chức cộng sản, Cương lĩnh chính trị đầu tiên.</div>
+    <div class="ev"><b>1930–1941: vượt qua thử thách, giữ vững đường lối.</b> Bị QTCS phê phán “hữu khuynh”, “dân tộc chủ nghĩa” (ảnh hưởng tả khuynh Đại hội VI QTCS). 10/1930 Hội nghị TW thủ tiêu Chánh cương, Sách lược, đổi tên thành ĐCS Đông Dương. 1934 học Trường Quốc tế Lênin. 1941 về nước; Hội nghị TW 8 (5/1941, Pác Bó) đặt nhiệm vụ giải phóng dân tộc lên hàng đầu.</div>
+    <div class="ev"><b>1941–1969: tiếp tục phát triển, soi đường.</b> 19/5/1941 Mặt trận Việt Minh; 22/12/1944 Đội VN Tuyên truyền Giải phóng quân; 2/9/1945 Tuyên ngôn độc lập; 19/12/1946 Lời kêu gọi toàn quốc kháng chiến; <b>17/7/1966</b> “Không có gì quý hơn độc lập, tự do” (bối cảnh: Mỹ ồ ạt đưa quân vào miền Nam, đánh phá miền Bắc); Di chúc.</div>
+  </div>
+  <p><b>Giá trị:</b> với CMVN là nền tảng tư tưởng và kim chỉ nam; với nhân loại: mở ra con đường giải phóng dân tộc gắn với tiến bộ xã hội. UNESCO (1987) tôn vinh “Anh hùng giải phóng dân tộc, Nhà văn hóa kiệt xuất”.</p>
+</section>
+
+<!-- ================= CHƯƠNG 3 ================= -->
+<section class="chap" id="c3" data-chap="3">
+  <div class="chap-head"><span class="chap-num">Chương 3</span><h2>Độc lập dân tộc và chủ nghĩa xã hội</h2><label class="chap-done"><input type="checkbox"> Đã ôn</label></div>
+  <p class="chap-sum">Chương ra nhiều câu nhất, chủ yếu hỏi nguyên văn văn kiện năm 1930 và các đặc trưng của CNXH.</p>
+
+  <h3 id="c3-1">I. Vấn đề độc lập dân tộc (4 nội dung)</h3>
+  <h4>a) Độc lập, tự do là quyền thiêng liêng, bất khả xâm phạm của tất cả các dân tộc</h4>
+  <ul>
+    <li>Là <span class="key">giá trị tinh thần thiêng liêng, bất hủ</span> của dân tộc. “Cái mà tôi cần nhất trên đời là đồng bào tôi được tự do, Tổ quốc tôi được độc lập.”</li>
+    <li>Yêu sách 1919 → <b>lần đầu tiên</b> hình thành tư tưởng về quyền của các dân tộc thuộc địa, <span class="key">trước hết là quyền bình đẳng và tự do</span>.</li>
+    <li>Tuyên ngôn độc lập 1945: <i>“Tất cả các dân tộc trên thế giới đều sinh ra bình đẳng; dân tộc nào cũng có quyền sống, quyền sung sướng và quyền tự do… Đó là những <span class="key">lẽ phải</span> không ai chối cãi được.”</i></li>
+    <li>Chánh cương vắn tắt (1930): “a) Đánh đổ đế quốc chủ nghĩa Pháp và bọn phong kiến; b) Làm cho nước Nam được hoàn toàn độc lập.”</li>
+  </ul>
+  <h4>b) Độc lập dân tộc phải gắn liền với tự do, hạnh phúc của nhân dân</h4>
+  <ul>
+    <li>“Nước độc lập mà dân không hưởng hạnh phúc tự do, thì độc lập cũng chẳng có nghĩa lý gì.”</li>
+    <li>Sau CM Tháng Tám: “Chúng ta phải thực hiện ngay: 1. Làm cho dân có <b>ăn</b>. 2. … có <b>mặc</b>. 3. … có <b>chỗ ở</b>. 4. … có <b>học hành</b>.”</li>
+    <li>“Tôi chỉ có một sự ham muốn, ham muốn tột bậc, là làm sao cho nước ta được hoàn toàn độc lập, dân ta được hoàn toàn tự do, đồng bào ai cũng có cơm ăn áo mặc, ai cũng được học hành.”</li>
+  </ul>
+  <h4>c) Độc lập thật sự, hoàn toàn và triệt để</h4>
+  <p>Thực dân dùng chiêu bài mị dân, <span class="key">lập chính phủ bù nhìn bản xứ</span>, tuyên truyền “độc lập tự do” giả hiệu để che đậy bản chất “ăn cướp” và “giết người”. Độc lập mà không có quyền tự quyết về <b>ngoại giao</b>, không có quân đội riêng, tài chính riêng… thì chẳng có ý nghĩa gì.</p>
+  <h4>d) Độc lập dân tộc gắn liền với thống nhất và toàn vẹn lãnh thổ</h4>
+  <div class="quote">“Đồng bào Nam Bộ là dân nước Việt Nam. Sông có thể cạn, núi có thể mòn, song <b>chân lý</b> đó không bao giờ thay đổi.”<cite>Thư gửi đồng bào Nam Bộ, 1946</cite></div>
+  <p>“Nước Việt Nam là một, dân tộc Việt Nam là một” (2/1958). Di chúc: “Tổ quốc ta nhất định sẽ thống nhất. Đồng bào Nam, Bắc nhất định sẽ sum họp một nhà.”</p>
+  <div class="trap">Câu hỏi “quan điểm nào được khẳng định là một <b>chân lý</b>” → <b>Đồng bào Nam Bộ là dân nước Việt Nam</b>. Câu “Không có gì quý hơn độc lập, tự do” là <b>chân lý thời đại</b> (1966). Tuyên ngôn độc lập dùng chữ “lẽ phải”, không phải “sự thật”. Hai tác phẩm thể hiện tư tưởng độc lập gắn với thống nhất: <b>Thư gửi đồng bào Nam Bộ</b> và <b>Di chúc</b>.</div>
+
+  <h3 id="c3-2">II. Cách mạng giải phóng dân tộc (6 luận điểm)</h3>
+  <h4>a) Phải đi theo con đường cách mạng vô sản</h4>
+  <ul>
+    <li>Không chọn cách mạng tư sản vì <span class="key">“cách mệnh không đến nơi”</span>: “Cách mệnh Pháp cũng như cách mệnh Mỹ… tiếng là cộng hòa và dân chủ, kỳ thực trong thì nó tước lục công nông, ngoài thì nó áp bức thuộc địa. <b>Cách mệnh đã 4 lần rồi</b>, mà nay công nông Pháp hẵng còn phải mưu cách mệnh lần nữa…”</li>
+    <li>“Chỉ có cách mệnh Nga là đã thành công, và <b>thành công đến nơi</b>, nghĩa là dân chúng được hưởng cái hạnh phúc tự do, bình đẳng thật, không phải tự do và bình đẳng giả dối như đế quốc chủ nghĩa Pháp <b>khoe khoang bên An Nam</b>.”</li>
+    <li>“Muốn cứu nước và giải phóng dân tộc không có con đường nào khác con đường cách mạng vô sản.”</li>
+  </ul>
+  <div class="flow"><b style="margin-right:6px">Mác – Ăngghen (châu Âu):</b><span>Giai cấp</span><i>→</i><span>Dân tộc</span><i>→</i><span>Xã hội</span><i>→</i><span>Con người</span></div>
+  <div class="flow"><b style="margin-right:6px">Hồ Chí Minh (thuộc địa):</b><span>Dân tộc</span><i>→</i><span>Xã hội</span><i>→</i><span>Giai cấp</span><i>→</i><span>Con người</span></div>
+  <ul>
+    <li><b>Giải phóng dân tộc là trước hết, trên hết.</b> Phương hướng chiến lược (Chánh cương 1930): <span class="key">“làm tư sản dân quyền cách mạng và thổ địa cách mạng để đi tới xã hội cộng sản”</span>. Phương hướng này vừa phù hợp xu thế thời đại vừa giải quyết triệt để yêu cầu khách quan của CMVN.</li>
+    <li>QTCS: hai nhiệm vụ chống đế quốc và chống phong kiến phải làm <i>đồng thời</i>. Hồ Chí Minh: <span class="key">đặt chống đế quốc, giải phóng dân tộc lên hàng đầu</span>, chống phong kiến làm từng bước. Chánh cương chỉ nêu <i>“thâu hết ruộng đất của đế quốc chủ nghĩa làm của công chia cho dân cày nghèo”</i>, <b>chưa nêu “người cày có ruộng”</b>, đó là nét độc đáo, sáng tạo.</li>
+  </ul>
+  <h4>b) Phải do Đảng Cộng sản lãnh đạo</h4>
+  <p>“Cách mệnh trước hết phải có cái gì? Trước hết phải có <b>đảng cách mệnh</b>, để trong thì vận động và tổ chức dân chúng, ngoài thì liên lạc với dân tộc bị áp bức và vô sản giai cấp mọi nơi. <b>Đảng có vững cách mệnh mới thành công</b>, cũng như người cầm lái có vững thuyền mới chạy.” Đảng phải <b>thuyết phục, giác ngộ, tập hợp</b>, <b>huấn luyện</b> quần chúng và đưa quần chúng ra đấu tranh. Đảng vừa là đội tiên phong của giai cấp công nhân, vừa là đội tiên phong của nhân dân lao động, <i>“kiên quyết nhất, hăng hái nhất, trong sạch nhất, tận tâm tận lực phụng sự Tổ quốc”</i>; là Đảng của cả dân tộc Việt Nam (Báo cáo chính trị Đại hội II, 1951).</p>
+  <h4>c) Lực lượng: toàn dân tộc, nòng cốt liên minh công – nông</h4>
+  <ul>
+    <li>“Cách mệnh là việc chung cả dân chúng chứ không phải việc một hai người.” “<span class="key">Dân tộc cách mệnh thì chưa phân giai cấp</span>, nghĩa là sĩ, nông, công, thương đều nhất trí chống lại cường quyền.”</li>
+    <li>“Công nông là người chủ cách mệnh… là gốc cách mệnh” – “công nông là tay không chân rồi, nếu thua thì chỉ mất một cái kiếp khổ, nếu được thì được cả thế giới, cho nên họ gan góc.”</li>
+  </ul>
+  <table>
+    <tr><th>Sách lược vắn tắt (1930)</th><th>Đối tượng</th></tr>
+    <tr><td>Thu phục</td><td>Đại bộ phận giai cấp công nhân; tập hợp đại bộ phận dân cày, dựa vào dân cày nghèo</td></tr>
+    <tr><td><b>Liên lạc → lôi kéo về phía vô sản giai cấp</b></td><td><span class="key">Tiểu tư sản, trí thức, trung nông</span></td></tr>
+    <tr><td><b>Lợi dụng, ít ra làm cho họ trung lập</b></td><td><span class="key">Phú nông, trung, tiểu địa chủ và tư sản Việt Nam chưa rõ mặt phản cách mạng</span></td></tr>
+    <tr><td>Đánh đổ</td><td>Bộ phận đã ra mặt phản cách mạng</td></tr>
+  </table>
+  <p>Lời kêu gọi toàn quốc kháng chiến: “Bất kỳ đàn ông, đàn bà, bất kỳ người già, người trẻ, không chia tôn giáo, đảng phái, dân tộc. Hễ là người Việt Nam thì phải đứng lên đánh thực dân Pháp để cứu Tổ quốc.”</p>
+  <h4>d) Cần chủ động, sáng tạo, có khả năng giành thắng lợi trước cách mạng vô sản ở chính quốc</h4>
+  <ul>
+    <li>Đại hội VI QTCS (1928): chỉ giải phóng được thuộc địa khi vô sản thắng lợi ở các nước tư bản tiên tiến → <span class="key">làm giảm tính chủ động, sáng tạo của nhân dân thuộc địa</span>.</li>
+    <li>Đại hội V QTCS (1924), Hồ Chí Minh: <i>“Vận mệnh của giai cấp vô sản thế giới và đặc biệt là vận mệnh của giai cấp vô sản ở các nước đi xâm lược thuộc địa gắn chặt với vận mệnh của giai cấp bị áp bức ở các thuộc địa.”</i> Quan hệ hai cuộc cách mạng là <b>bình đẳng</b>, không lệ thuộc.</li>
+    <li>“Chủ nghĩa tư bản là một con đỉa có một cái vòi bám vào giai cấp vô sản ở chính quốc và một cái vòi khác bám vào giai cấp vô sản ở thuộc địa…”; <span class="key">“nọc độc và sức sống của con rắn độc tư bản chủ nghĩa đang tập trung ở các thuộc địa hơn là ở chính quốc”</span>; xem nhẹ cách mạng thuộc địa là “đánh chết rắn đằng đuôi”.</li>
+    <li>Cơ sở: thuộc địa có vị trí đặc biệt quan trọng với CNĐQ; tinh thần đấu tranh của các dân tộc thuộc địa là “một lực lượng khổng lồ”. “Công cuộc giải phóng anh em chỉ có thể thực hiện được bằng sự nỗ lực của bản thân anh em.”</li>
+  </ul>
+  <h4>e) Phải tiến hành bằng bạo lực cách mạng</h4>
+  <ul>
+    <li>Bạo lực cách mạng là <span class="key">bạo lực của quần chúng</span>, dựa trên <span class="key">lực lượng chính trị của quần chúng và lực lượng vũ trang nhân dân</span>; kết hợp đấu tranh chính trị và đấu tranh vũ trang.</li>
+    <li>Đấu tranh chính trị là nền tảng; đấu tranh vũ trang có ý nghĩa quyết định trong tiêu diệt lực lượng quân sự địch.</li>
+    <li>Cách mạng Tháng Tám: <b>tổng khởi nghĩa của quần chúng</b>, chủ yếu dựa vào lực lượng chính trị kết hợp lực lượng vũ trang.</li>
+    <li>Bạo lực cách mạng gắn bó hữu cơ với tư tưởng <b>nhân đạo, hòa bình</b>.</li>
+  </ul>
+
+  <h3 id="c3-3">III. Chủ nghĩa xã hội</h3>
+  <h4>Quan niệm</h4>
+  <p>Hồ Chí Minh không định nghĩa CNXH mà diễn đạt dễ hiểu: “Nói một cách tóm tắt, mộc mạc, chủ nghĩa xã hội trước hết nhằm làm cho nhân dân lao động thoát nạn bần cùng, làm cho mọi người có công ăn việc làm, được ấm no và sống một đời hạnh phúc.” CNXH là giai đoạn đầu của xã hội cộng sản.</p>
+  <h4>Tiến lên CNXH là tất yếu khách quan</h4>
+  <p>Có hai con đường: trải qua TBCN (Liên Xô) hoặc bỏ qua (Đông Âu, Trung Quốc, Việt Nam). Các nước chưa qua TBCN có thể đi lên CNXH sau khi <b>đánh đổ đế quốc và phong kiến</b>, dưới sự lãnh đạo của Đảng vô sản và <span class="key">được tư tưởng Mác – Lênin dẫn đường</span>. “Chỉ có CNXH mới là nguồn gốc của <span class="key">tự do, bình đẳng, bác ái</span>.”</p>
+  <h4>4 đặc trưng cơ bản</h4>
+  <div class="grid2">
+    <div class="mini"><b>1. Chính trị</b>Xã hội <span class="key">do nhân dân làm chủ</span>, dưới sự lãnh đạo của Đảng, trên nền tảng liên minh công – nông. Địa vị cao nhất là nhân dân.</div>
+    <div class="mini"><b>2. Kinh tế</b>Nền kinh tế phát triển cao dựa trên lực lượng sản xuất hiện đại (công cụ lao động “phát triển dần đến <span class="key">máy móc</span>, sức điện, sức nguyên tử”) và chế độ công hữu về tư liệu sản xuất chủ yếu.</div>
+    <div class="mini"><b>3. Văn hóa, đạo đức, quan hệ xã hội</b>Phát triển cao về <span class="key">văn hóa và đạo đức</span>, bảo đảm <span class="key">công bằng, hợp lý</span>; không còn người bóc lột người. Đoàn kết chặt chẽ <span class="key">trên cơ sở bình đẳng về quyền lợi và nghĩa vụ</span>; <span class="key">làm nhiều hưởng nhiều</span>, làm ít hưởng ít, không làm không hưởng (trừ người chưa/không còn khả năng lao động).</div>
+    <div class="mini"><b>4. Chủ thể</b>Công trình tập thể của nhân dân dưới sự lãnh đạo của Đảng. Nhân dân là lực lượng <span class="key">quyết định tốc độ xây dựng và sự vững mạnh</span> của CNXH. “Cần có sự lãnh đạo của <b>một đảng cách mạng chân chính của giai cấp công nhân, toàn tâm toàn ý phục vụ nhân dân</b>.”</div>
+  </div>
+  <p>Lợi ích cá nhân – tập thể: “mỗi người là một bộ phận của tập thể, giữ một vị trí nhất định và <span class="key">đóng góp một phần công lao trong xã hội</span>. Cho nên lợi ích cá nhân là nằm trong lợi ích của tập thể.”</p>
+
+  <h4>Mục tiêu xây dựng CNXH ở Việt Nam</h4>
+  <table>
+    <tr><th style="width:20%">Mặt</th><th>Mục tiêu</th></tr>
+    <tr><td>Chính trị</td><td>Chế độ dân chủ: “Chế độ ta là chế độ dân chủ. Tức là nhân dân làm chủ”; “Nước ta là nước dân chủ, địa vị cao nhất là dân, vì dân là chủ”.</td></tr>
+    <tr><td>Kinh tế</td><td>Phát triển cao “<span class="key">với công nghiệp và nông nghiệp hiện đại, khoa học và kỹ thuật tiên tiến</span>”; kinh tế quốc doanh (sở hữu toàn dân) lãnh đạo; khuyến khích hợp tác xã (sở hữu tập thể).</td></tr>
+    <tr><td>Văn hóa</td><td>Nền văn hóa dân tộc, khoa học, đại chúng, tiếp thu tinh hoa nhân loại; “xã hội chủ nghĩa về nội dung và dân tộc về hình thức”; “triệt để tẩy trừ mọi di tích thuộc địa và ảnh hưởng nô dịch của văn hóa đế quốc”.</td></tr>
+    <tr><td>Quan hệ xã hội</td><td>Dân chủ, công bằng, văn minh.</td></tr>
+  </table>
+  <h4>Động lực</h4>
+  <p>Hệ thống động lực gồm <b>vật chất và tinh thần, nội lực và ngoại lực</b>, trong đó nội lực dân tộc, nhân dân giữ vai trò quyết định. Động lực hàng đầu: <b>lợi ích của dân, dân chủ của dân, sức mạnh đoàn kết toàn dân</b>. Đảng giữ vai trò quyết định (“người cầm lái”). Phải chống “kẻ địch bên trong” là <b>chủ nghĩa cá nhân</b>; chống quan liêu, mệnh lệnh, tham ô, lãng phí, bảo thủ, rụt rè. “Muốn xây dựng CNXH, trước hết cần có những con người XHCN.”</p>
+
+  <h3 id="c3-4">IV. Thời kỳ quá độ lên CNXH ở Việt Nam</h3>
+  <ul>
+    <li><b>Tính chất:</b> <span class="key">thời kỳ cải biến sâu sắc nhất nhưng phức tạp, lâu dài, khó khăn, gian khổ</span>, thậm chí còn khó khăn, phức tạp hơn cả việc đánh giặc.</li>
+    <li><b>Đặc điểm to nhất:</b> “từ một nước nông nghiệp lạc hậu <span class="key">tiến thẳng</span> lên CNXH không phải kinh qua giai đoạn phát triển TBCN”.</li>
+    <li><b>Nhiệm vụ:</b> đấu tranh cải tạo, xóa bỏ tàn tích xã hội cũ, xây dựng yếu tố mới.
+      <ul>
+        <li>Chính trị: xây dựng chế độ dân chủ → <span class="key">phải chống tất cả các biểu hiện của chủ nghĩa cá nhân</span>; bồi dưỡng năng lực làm chủ cho dân.</li>
+        <li>Kinh tế: nhiệm vụ quan trọng nhất là <span class="key">cải tạo nền kinh tế cũ, xây dựng nền kinh tế mới</span> có công nghiệp và nông nghiệp hiện đại; xây dựng là chủ chốt, lâu dài.</li>
+        <li>Văn hóa: triệt để tẩy trừ di tích thuộc địa, văn hóa nô dịch.</li>
+        <li>Quan hệ xã hội: thay đổi triệt để những nếp sống, thói quen cũ.</li>
+      </ul></li>
+    <li><b>Nguyên tắc:</b> (1) mọi tư tưởng, hành động trên nền tảng chủ nghĩa Mác – Lênin; (2) giữ vững độc lập dân tộc; (3) đoàn kết, học tập kinh nghiệm các nước anh em, nhưng không áp đặt máy móc (“Ta không thể giống Liên Xô…”); (4) <span class="key">xây phải đi đôi với chống</span>.</li>
+    <li><b>Biện pháp:</b> làm dần dần, từng bước một, “không thể một sớm một chiều”; kết hợp cải tạo và xây dựng.</li>
+    <li>Với tư sản dân tộc: cải tạo hòa bình, <b>không xóa bỏ quyền sở hữu tư liệu sản xuất</b> của họ.</li>
+  </ul>
+
+  <h3 id="c3-5">V. Quan hệ độc lập dân tộc và CNXH</h3>
+  <ul>
+    <li>Độc lập dân tộc là <b>cơ sở, tiền đề</b> để tiến lên CNXH; trong quan hệ với CNXH, độc lập dân tộc là <span class="key">điều kiện tiên quyết</span>.</li>
+    <li>CNXH là <b>điều kiện bảo đảm</b> nền độc lập dân tộc vững chắc.</li>
+    <li><b>3 điều kiện</b> bảo đảm độc lập dân tộc gắn liền CNXH: (1) bảo đảm vai trò lãnh đạo tuyệt đối của Đảng; (2) củng cố khối đại đoàn kết dân tộc, nền tảng liên minh công – nông; (3) đoàn kết, gắn bó chặt chẽ với cách mạng thế giới.</li>
+  </ul>
+</section>
+
+<!-- ================= CHƯƠNG 4 ================= -->
+<section class="chap" id="c4" data-chap="4">
+  <div class="chap-head"><span class="chap-num">Chương 4</span><h2>Đảng Cộng sản Việt Nam và Nhà nước của dân, do dân, vì dân</h2><label class="chap-done"><input type="checkbox"> Đã ôn</label></div>
+  <p class="chap-sum">Hay hỏi về “điều kiện tiên quyết”, các nguyên tắc hoạt động của Đảng và các tiêu cực trong bộ máy nhà nước.</p>
+
+  <h3 id="c4-1">I. Tính tất yếu và vai trò lãnh đạo của Đảng</h3>
+  <ul>
+    <li>Mác – Lênin: Đảng ra đời từ sự kết hợp CNXH khoa học với phong trào công nhân. Hồ Chí Minh: ĐCSVN là kết quả kết hợp <span class="key">chủ nghĩa Mác – Lênin + phong trào công nhân + phong trào yêu nước</span>.</li>
+    <li>Ở thuộc địa, mọi giai cấp, tầng lớp <span class="key">trừ tư sản mại bản và đại địa chủ</span> đều có mâu thuẫn dân tộc.</li>
+    <li>Một số người lúc đầu theo xu hướng dân chủ tư sản, <span class="key">dưới ảnh hưởng của chủ nghĩa Mác – Lênin</span> đã chuyển sang xu hướng cộng sản.</li>
+    <li>Đấu tranh giai cấp hòa quyện với đấu tranh dân tộc. Các phong trào khác nhau về <span class="key">lực lượng, phương thức, khẩu hiệu</span> nhưng chung mục tiêu giành độc lập, tự do.</li>
+    <li>Sự lãnh đạo của Đảng là tất yếu, xuất phát từ <span class="key">yêu cầu phát triển của dân tộc Việt Nam</span>. Việc bảo đảm vai trò lãnh đạo của Đảng là <span class="key">một nguyên tắc vận hành của xã hội Việt Nam từ khi có Đảng</span>.</li>
+  </ul>
+  <div class="trap">“Nguyên tắc vận hành của <b>xã hội</b>” (đúng) và “nguyên tắc vận hành của <b>chính trị</b>”, “đặc trưng chính trị” (sai). Tất yếu xuất phát từ “<b>yêu cầu phát triển của dân tộc</b>”, không phải “phong trào công nhân”.</div>
+
+  <h3 id="c4-2">II. Đảng phải trong sạch, vững mạnh</h3>
+  <h4>a) Đảng là đạo đức, là văn minh (phát biểu tại lễ kỷ niệm 30 năm thành lập Đảng, 1960)</h4>
+  <p><b>Đạo đức</b> thể hiện ở: (1) mục đích hoạt động là giải phóng dân tộc, xã hội, giai cấp, con người; (2) cương lĩnh, đường lối nhằm mục đích trên, Đảng không có mục đích riêng; (3) đội ngũ đảng viên thấm nhuần đạo đức cách mạng: “Giàu sang không thể quyến rũ, nghèo khó không thể chuyển lay, uy lực không thể khuất phục”; Đảng “sẵn sàng vui vẻ làm trâu ngựa, làm tôi tớ trung thành của nhân dân”.</p>
+  <p><b>Văn minh</b> thể hiện ở: (1) tiêu biểu cho lương tâm, trí tuệ, danh dự dân tộc; (2) ra đời là tất yếu, lấy lợi ích tối cao của dân tộc làm trọng; (3) luôn trong sạch, vững mạnh; (4) <span class="key">hoạt động trong khuôn khổ Hiến pháp và pháp luật; Đảng không phải là tổ chức đứng trên dân tộc</span>; (5) đảng viên là chiến sĩ tiên phong, gương mẫu; (6) quan hệ quốc tế trong sáng.</p>
+  <p>Nếu Đảng không đạo đức, văn minh → <span class="key">mất quyền lãnh đạo</span>, mọi thành quả cách mạng sẽ tiêu tan. Đây là bước <b>phát triển sáng tạo lý luận của Lênin về đảng kiểu mới</b>.</p>
+
+  <h4>b) Nguyên tắc hoạt động của Đảng</h4>
+  <table>
+    <tr><th style="width:26%">Nguyên tắc</th><th>Ý chính</th></tr>
+    <tr><td>Chủ nghĩa Mác – Lênin làm nền tảng tư tưởng, kim chỉ nam</td><td>“Đảng muốn vững thì phải có <b>chủ nghĩa làm cốt</b>… Đảng mà không có chủ nghĩa cũng như người không có trí khôn, tàu không có bàn chỉ nam.” Vận dụng sáng tạo, không giáo điều.</td></tr>
+    <tr><td><b>Tập trung dân chủ</b></td><td>Tập trung trên nền tảng dân chủ, dân chủ phải đi đến tập trung. <b>Dân chủ</b>: mọi đảng viên bày tỏ hết ý kiến, tức là <span class="key">khơi dậy tinh thần trách nhiệm và tính tích cực chủ động</span>. <b>Tập trung</b>: ý chí thống nhất, hành động thống nhất → <span class="key">sức mạnh</span>; quyền tự do trở thành quyền phục tùng chân lý. <b>Điều kiện tiên quyết: <span class="key">tổ chức Đảng phải trong sạch, vững mạnh</span>.</b></td></tr>
+    <tr><td>Tập thể lãnh đạo, cá nhân phụ trách</td><td>Tập thể lãnh đạo là dân chủ, cá nhân phụ trách là tập trung. Hai điều cần tránh: <span class="key">độc đoán, chuyên quyền, coi thường tập thể</span>; <span class="key">dựa dẫm tập thể, không dám quyết đoán</span>.</td></tr>
+    <tr><td>Tự phê bình và phê bình</td><td>Việc làm thường xuyên “như mỗi ngày phải rửa mặt”; là “thang thuốc” tốt nhất; phải trung thực, kiên quyết, đúng người, đúng việc, có văn hóa. Di chúc: “Trong Đảng thực hành dân chủ rộng rãi, thường xuyên và nghiêm chỉnh tự phê bình và phê bình là cách tốt nhất để củng cố và phát triển sự đoàn kết và thống nhất.”</td></tr>
+    <tr><td>Kỷ luật nghiêm minh, tự giác</td><td>“Không có kỷ luật sắt thì không có Đảng.” Sức mạnh của Đảng bắt nguồn từ kỷ luật: muôn người như một. “Kỷ luật này là do <span class="key">lòng tự giác</span> của đảng viên… khi đã tự giác thì kỷ luật mới nghiêm và mới bền lâu.” Đảng đã chỉ thị, nghị quyết là phải làm.</td></tr>
+    <tr><td>Thường xuyên tự chỉnh đốn</td><td>Đảng không có mục đích tự thân, không phải tổ chức để làm quan phát tài. <i>Sửa đổi lối làm việc</i>, điều 9: “Đảng phải chọn lựa những người <span class="key">rất trung thành và rất hăng hái</span>, đoàn kết họ thành <b>nhóm trung kiên lãnh đạo</b>”; điều 10: “luôn luôn tẩy bỏ những phần tử hủ hóa ra ngoài” → Đảng <span class="key">lớn mạnh cả về số lượng và chất lượng</span>.</td></tr>
+    <tr><td>Đoàn kết, thống nhất trong Đảng</td><td>Là điều kiện xây dựng khối đại đoàn kết toàn dân; <span class="key">trước hết là trong cấp ủy, trong những cán bộ lãnh đạo chủ chốt</span>. “Giữ gìn sự đoàn kết nhất trí của Đảng như giữ gìn con ngươi của mắt mình.”</td></tr>
+    <tr><td>Liên hệ mật thiết với nhân dân</td><td>Coi trọng chữ TÍN. “Cách xa dân chúng… cũng như đứng lơ lửng giữa trời, nhất định thất bại.” Đảng “học hỏi quần chúng nhưng không theo đuôi quần chúng”.</td></tr>
+    <tr><td>Đoàn kết quốc tế</td><td>CMVN là bộ phận khăng khít của cách mạng thế giới; “có lý có tình”.</td></tr>
+  </table>
+
+  <h4>c) Xây dựng đội ngũ cán bộ, đảng viên</h4>
+  <ul>
+    <li><b>Tuyệt đối trung thành với Đảng</b>: “đặt lợi ích của Đảng lên trên hết, lên trước hết. Vì lợi ích của Đảng tức là lợi ích của dân tộc, của Tổ quốc.”</li>
+    <li>Nghiêm chỉnh thực hiện cương lĩnh, nghị quyết; tu dưỡng đạo đức; học tập nâng cao trình độ; liên hệ mật thiết với nhân dân; chịu trách nhiệm, năng động, sáng tạo (“thắng không kiêu, bại không nản”); phòng và chống tiêu cực.</li>
+    <li>Tham ô, lãng phí, quan liêu là “giặc nội xâm”: “Địch bên ngoài không đáng sợ. Địch bên trong đáng sợ hơn, vì nó phá hoại từ trong phá ra.”</li>
+    <li>“Cán bộ là gốc của mọi công việc”; “muôn việc thành công hoặc thất bại đều do cán bộ tốt hoặc kém”.</li>
+  </ul>
+
+  <h3 id="c4-3">III. Nhà nước của dân, do dân, vì dân</h3>
+  <h4>Bản chất giai cấp công nhân của Nhà nước, thể hiện ở 3 mặt</h4>
+  <ol>
+    <li>Đảng Cộng sản giữ vị trí cầm quyền (bằng đường lối, bằng tổ chức đảng và đảng viên trong bộ máy, bằng kiểm tra).</li>
+    <li>Định hướng xã hội chủ nghĩa trong sự phát triển đất nước.</li>
+    <li>Nguyên tắc tổ chức và hoạt động: <b>tập trung dân chủ</b>.</li>
+  </ol>
+  <p>Bản chất giai cấp thống nhất với tính nhân dân và tính dân tộc.</p>
+  <div class="grid2">
+    <div class="mini"><b>Của nhân dân</b>Mọi quyền lực thuộc về nhân dân; “dân là chủ”. Dân chủ trực tiếp (hoàn bị nhất) và gián tiếp (đại diện). Quyền lực nhà nước là “thừa ủy quyền” của dân; cán bộ là “công bộc”, “đày tớ” của dân. Nhân dân có quyền kiểm soát, phê bình, <b>bãi miễn</b> đại biểu, giải tán thiết chế; “nếu Chính phủ làm hại dân thì dân có quyền đuổi Chính phủ”.</div>
+    <div class="mini"><b>Do nhân dân</b>Do nhân dân lập nên (bầu cử, phúc quyết); “dân làm chủ”: có quyền thì phải có nghĩa vụ. “Muốn làm chủ được tốt, phải có <b>năng lực làm chủ</b>.”</div>
+    <div class="mini"><b>Vì nhân dân</b>Phục vụ lợi ích nhân dân, không có đặc quyền đặc lợi. “Việc gì có lợi cho dân thì làm. Việc gì có hại cho dân thì phải tránh.” Cán bộ vừa là đày tớ, vừa là người lãnh đạo.</div>
+  </div>
+  <h4>Nhà nước pháp quyền</h4>
+  <ul>
+    <li><b>Hợp hiến, hợp pháp</b>: Tổng tuyển cử 6/1/1946 (phổ thông đầu phiếu); Quốc hội khóa I họp 2/3/1946; Yêu sách 1919 đã đòi “thay thế chế độ ra các sắc lệnh bằng chế độ ra các đạo luật”.</li>
+    <li><b>Thượng tôn pháp luật</b>: hai lần chỉ đạo soạn Hiến pháp (1946, 1959); 16 đạo luật, 613 sắc lệnh. Pháp luật phải nghiêm minh: “thưởng thì có khi quá rộng, mà phạt thì không nghiêm” là sai.</li>
+    <li><b>Pháp quyền nhân nghĩa</b>: tôn trọng, bảo đảm quyền con người.</li>
+  </ul>
+  <h4>Nhà nước trong sạch, vững mạnh: kiểm soát quyền lực, phòng chống tiêu cực</h4>
+  <table>
+    <tr><th>Nhóm tiêu cực</th><th>Biểu hiện</th></tr>
+    <tr><td><b>Đặc quyền, đặc lợi</b></td><td>Cậy mình trong cơ quan chính quyền để hách dịch với dân, “vác mặt quan cách mạng”.</td></tr>
+    <tr><td><b>Tham ô, lãng phí, quan liêu</b></td><td>“Giặc nội xâm”; tham ô = lấy của công làm của tư; quan liêu = xa rời thực tế, trọng hình thức, không sâu sát.</td></tr>
+    <tr><td><b>Tư túng, chia rẽ, kiêu ngạo</b></td><td>Tư túng: kéo bè kéo cánh, thấy người có tài có đức mà không vừa lòng mình thì đẩy ra; <span class="key">chia rẽ: bênh vực lớp này chống lại lớp khác</span>; kiêu ngạo: tự cao tự đại → gây mất đoàn kết, gây rối cho công tác.</td></tr>
+  </table>
+</section>
+
+<!-- ================= CHƯƠNG 5 ================= -->
+<section class="chap" id="c5" data-chap="5">
+  <div class="chap-head"><span class="chap-num">Chương 5</span><h2>Đại đoàn kết toàn dân tộc và đoàn kết quốc tế</h2><label class="chap-done"><input type="checkbox"> Đã ôn</label></div>
+  <p class="chap-sum">Năm nào đề cũng có 5–8 câu từ chương này. Học thuộc các cụm từ đi đôi với nhau.</p>
+
+  <h3 id="c5-1">1. Vai trò</h3>
+  <ul>
+    <li><b>Vấn đề có ý nghĩa chiến lược, quyết định thành công của cách mạng.</b> “Lúc nào dân ta đoàn kết muôn người như một thì nước ta độc lập, tự do.” Trong mỗi giai đoạn, <span class="key">chính sách và phương pháp tập hợp</span> có thể và cần phải điều chỉnh, nhưng <span class="key">không bao giờ được thay đổi chủ trương</span> đại đoàn kết, vì đó là <b>nhân tố quyết định</b> sự thành bại của cách mạng.</li>
+    <li>“Đoàn kết là sức mạnh, là then chốt của thành công.” “Bây giờ còn một điểm rất quan trọng, cũng là <span class="key">điểm mẹ</span>… Đó là đoàn kết.” “Đoàn kết, đoàn kết, đại đoàn kết. Thành công, thành công, đại thành công.”</li>
+    <li><b>Là mục tiêu, nhiệm vụ hàng đầu</b> của Đảng và của cách mạng. 3/3/1951: “Mục đích của Đảng Lao động Việt Nam có thể gồm trong 8 chữ: ĐOÀN KẾT TOÀN DÂN, PHỤNG SỰ TỔ QUỐC.”</li>
+    <li>Đảng phải thức tỉnh, tập hợp, hướng dẫn quần chúng, <span class="key">chuyển những nhu cầu, đòi hỏi khách quan, tự phát của quần chúng thành đòi hỏi tự giác, thành hiện thực có tổ chức</span>.</li>
+  </ul>
+  <div class="trap">Điều chỉnh được: <b>chính sách và phương pháp tập hợp</b>. Không bao giờ thay đổi: <b>chủ trương</b> đại đoàn kết. Hình ảnh: <b>“điểm mẹ”</b>. “Người cầm lái” là hình ảnh về Đảng.</div>
+
+  <h3 id="c5-2">2. Lực lượng</h3>
+  <ul>
+    <li><b>Chủ thể:</b> toàn thể nhân dân, mọi người Việt Nam yêu nước. “Ai có tài, có đức, có sức, có lòng phụng sự Tổ quốc và phục vụ nhân dân thì ta đoàn kết với họ.” Chữ <span class="key">“ta” vừa là Đảng Cộng sản Việt Nam, vừa là mọi người dân Việt Nam</span>.</li>
+    <li><b>Nền tảng:</b> <span class="key">công nhân, nông dân, trí thức</span> (“như cái nền của nhà, gốc của cây”). <span class="key">Nền tảng càng được củng cố vững chắc thì khối đại đoàn kết càng có thể mở rộng.</span></li>
+    <li><b>Hạt nhân:</b> sự đoàn kết, thống nhất trong Đảng.</li>
+  </ul>
+
+  <h3 id="c5-3">3. Bốn điều kiện xây dựng khối đại đoàn kết</h3>
+  <ol>
+    <li><b>Lấy lợi ích chung làm điểm quy tụ</b>, tôn trọng lợi ích khác biệt chính đáng. Đoàn kết phải lấy <span class="key">lợi ích tối cao của dân tộc, lợi ích căn bản của nhân dân lao động làm mục tiêu phấn đấu</span>; đây là <b>nguyên tắc bất di bất dịch</b>, là <b>ngọn cờ đoàn kết</b>, là <b>mẫu số chung</b>.</li>
+    <li><b>Kế thừa truyền thống yêu nước, nhân nghĩa, đoàn kết</b>: truyền thống này <span class="key">đã trở thành giá trị bền vững</span>, là cội nguồn sức mạnh.</li>
+    <li><b>Có lòng khoan dung, độ lượng</b>: <span class="key">trân trọng phần thiện dù nhỏ nhất ở mỗi người</span>. “Năm ngón tay cũng có ngón vắn ngón dài…”; “Đối với những đồng bào lạc lối lầm đường, ta phải lấy <span class="key">tình thân ái mà cảm hóa họ</span>.”</li>
+    <li><b>Có niềm tin vào nhân dân</b>: yêu dân, tin dân, dựa vào dân, sống phấn đấu vì hạnh phúc của dân là <b>nguyên tắc tối cao</b>.</li>
+  </ol>
+
+  <h3 id="c5-4">4. Hình thức: Mặt trận dân tộc thống nhất</h3>
+  <p>Khối đại đoàn kết <span class="key">chỉ trở thành lực lượng to lớn khi được tập hợp, tổ chức lại thành một khối vững chắc</span>, đó là Mặt trận dân tộc thống nhất. Mặt trận <b>bao trùm</b> các hội ái hữu, tương trợ, công hội, nông hội, đoàn thanh niên, hội phụ nữ…</p>
+  <div class="timeline">
+    <div class="ev"><b>1930</b> Hội Phản đế đồng minh · <b>1936</b> Mặt trận Dân chủ Đông Dương · <b>1939</b> Mặt trận Nhân dân phản đế Đông Dương · <b>1941</b> Mặt trận Việt Minh · <b>1951</b> Mặt trận Liên Việt · <b>1955, 1976</b> Mặt trận Tổ quốc VN · <b>1960</b> Mặt trận Dân tộc giải phóng miền Nam · <b>1968</b> Liên minh các lực lượng dân tộc, dân chủ và hòa bình.</div>
+  </div>
+  <h4>Ba nguyên tắc xây dựng và hoạt động của Mặt trận</h4>
+  <ol>
+    <li>Xây dựng trên <b>nền tảng liên minh công – nông – trí thức</b>, đặt dưới sự lãnh đạo của Đảng: đây là <span class="key">nguyên tắc cốt lõi</span>. “Lực lượng chủ yếu trong khối đoàn kết dân tộc là công nông, cho nên liên minh công nông là nền tảng của Mặt trận.” Đảng vừa là thành viên, vừa là lực lượng lãnh đạo; Đảng lãnh đạo thể hiện ở <span class="key">khả năng nắm bắt thực tiễn, phát hiện quy luật khách quan</span> để vạch đường lối.</li>
+    <li>Hoạt động theo nguyên tắc <span class="key">hiệp thương dân chủ</span>.</li>
+    <li>Đoàn kết lâu dài, chặt chẽ, thật sự, chân thành, thân ái, giúp đỡ nhau cùng tiến bộ. “Cầu đồng tồn dị”. “Đoàn kết thực sự nghĩa là <b>mục đích phải nhất trí và lập trường cũng phải nhất trí</b>… vừa đoàn kết, vừa đấu tranh… phê bình trên lập trường thân ái, vì nước, vì dân.”</li>
+  </ol>
+
+  <h3 id="c5-5">5. Phương thức xây dựng khối đại đoàn kết</h3>
+  <ol>
+    <li><b>Làm tốt công tác vận động quần chúng (dân vận).</b> Để phát huy đầy đủ vai trò, trí tuệ, khả năng của quần chúng, phải làm tốt giáo dục, tuyên truyền, hướng dẫn, giúp đỡ, vận động → quần chúng <span class="key">tích cực, chủ động, tự giác phấn đấu và cống hiến</span>. Mọi phương pháp tiếp cận phải <span class="key">phù hợp với tâm tư, nguyện vọng</span> của quần chúng, xuất phát từ thực tế trình độ dân trí, văn hóa, phong tục tập quán từng địa phương.</li>
+    <li><b>Thành lập đoàn thể, tổ chức quần chúng phù hợp với từng đối tượng</b> <span class="key">để tập hợp quần chúng một cách có hiệu quả</span>; đây là những tổ chức để tập hợp, giáo dục, rèn luyện quần chúng.</li>
+    <li><b>Các đoàn thể, tổ chức quần chúng được tập hợp và đoàn kết trong Mặt trận</b>, là sợi dây gắn kết Đảng với nhân dân.</li>
+  </ol>
+  <div class="trap">Câu “tổ chức đoàn thể là phương thức để…” → <b>tập hợp nhân dân một cách hiệu quả</b>. Câu “muốn mở rộng khối đại đoàn kết…” → <b>củng cố liên minh công – nông – trí</b>. Câu “lợi ích tối cao của dân tộc là…” → <b>mục tiêu phấn đấu</b> (đề HK231 và HK232 hỏi y hệt).</div>
+
+  <h3 id="c5-6">6. Đoàn kết quốc tế</h3>
+  <ul>
+    <li><b>Vai trò:</b> kết hợp sức mạnh dân tộc với sức mạnh thời đại; góp phần cùng nhân dân thế giới thực hiện mục tiêu hòa bình, độc lập dân tộc, dân chủ và CNXH. <span class="key">Đoàn kết dân tộc gắn liền với đoàn kết quốc tế là một nguyên tắc chiến lược quyết định thắng lợi của cách mạng Việt Nam.</span></li>
+    <li><b>Sức mạnh dân tộc:</b> tổng hợp các yếu tố <b>vật chất và tinh thần</b>, trước hết là chủ nghĩa yêu nước. <b>Sức mạnh thời đại:</b> phong trào cách mạng thế giới.</li>
+    <li><b>Lực lượng:</b> phong trào cộng sản và công nhân quốc tế; phong trào đấu tranh giải phóng dân tộc; các lực lượng tiến bộ, người yêu chuộng hòa bình, dân chủ.</li>
+    <li><b>Hình thức:</b> Mặt trận nhân dân Á Phi đoàn kết với Việt Nam; Mặt trận nhân dân thế giới đoàn kết với Việt Nam chống đế quốc xâm lược; đoàn kết Việt – Miên – Lào.</li>
+    <li><b>Nguyên tắc:</b> (1) thống nhất mục tiêu và lợi ích, có lý có tình; (2) độc lập, tự chủ, tự lực tự cường. “Muốn người ta giúp cho, thì trước mình phải tự giúp lấy mình đã.”</li>
+    <li>Kết hợp nhuần nhuyễn chủ nghĩa yêu nước với <b>chủ nghĩa quốc tế vô sản</b>.</li>
+  </ul>
+</section>
+
+<!-- ================= CHƯƠNG 6 ================= -->
+<section class="chap" id="c6" data-chap="6">
+  <div class="chap-head"><span class="chap-num">Chương 6</span><h2>Văn hóa, đạo đức, con người</h2><label class="chap-done"><input type="checkbox"> Đã ôn</label></div>
+  <p class="chap-sum">Hay hỏi về định nghĩa văn hóa năm 1943, các chuẩn mực đạo đức và nguyên tắc nêu gương.</p>
+
+  <h3 id="c6-1">I. Văn hóa</h3>
+  <h4>4 cách tiếp cận văn hóa</h4>
+  <ol>
+    <li><b>Nghĩa rộng</b>: tổng hợp mọi phương thức sinh hoạt của con người.</li>
+    <li><b>Nghĩa hẹp</b>: đời sống tinh thần của xã hội, thuộc <b>kiến trúc thượng tầng</b>.</li>
+    <li><b>Nghĩa hẹp hơn</b>: trường học, số người đi học, xóa nạn mù chữ, biết đọc biết viết.</li>
+    <li>Theo <b>phương thức sử dụng công cụ sinh hoạt</b>.</li>
+  </ol>
+  <div class="trap">Phương án sai thường gặp: “đời sống vật chất, thuộc <b>cơ sở hạ tầng</b>”. Định nghĩa văn hóa duy nhất theo nghĩa rộng được viết <b>tháng 8/1943, trong nhà tù của Tưởng Giới Thạch</b>.</div>
+  <div class="quote">“Vì lẽ sinh tồn cũng như mục đích của cuộc sống, loài người mới sáng tạo và phát minh ra ngôn ngữ, chữ viết, đạo đức, pháp luật, khoa học, tôn giáo, văn học, nghệ thuật, những công cụ cho sinh hoạt hằng ngày về mặc, ăn, ở và các phương thức sử dụng. Toàn bộ những sáng tạo và phát minh đó tức là văn hóa. Văn hóa là sự tổng hợp của mọi phương thức sinh hoạt cùng với biểu hiện của nó mà loài người đã sản sinh ra nhằm thích ứng những nhu cầu đời sống và đòi hỏi của sự sinh tồn.”</div>
+  <h4>Quan hệ văn hóa với các lĩnh vực</h4>
+  <ul>
+    <li>Bốn vấn đề <b>chính trị, kinh tế, văn hóa, xã hội</b> quan trọng ngang nhau. Ở thuộc địa phải giải phóng chính trị trước để mở đường cho văn hóa. Văn hóa không đứng ngoài mà ở trong chính trị và kinh tế.</li>
+    <li>“Xã hội thế nào, văn nghệ thế ấy.” “Phát triển kinh tế và văn hóa. Vì sao không nói phát triển văn hóa và kinh tế? Tục ngữ ta có câu: Có thực mới vực được đạo.”</li>
+    <li><b>Giữ gìn bản sắc dân tộc, tiếp thu văn hóa nhân loại</b>: chăm lo cốt cách dân tộc đồng thời <span class="key">tiếp thu tinh hoa văn hóa nhân loại</span>, lấy văn hóa dân tộc làm gốc. “Dân ta phải biết sử ta, cho tường gốc tích nước nhà Việt Nam.”</li>
+  </ul>
+  <h4>Ba vai trò của văn hóa</h4>
+  <div class="grid2">
+    <div class="mini"><b>1. Văn hóa là mục tiêu, động lực</b><i>Mục tiêu</i>: quyền sống, quyền sung sướng, quyền tự do, quyền mưu cầu hạnh phúc; <span class="key">khát vọng của nhân dân về các giá trị chân, thiện, mỹ</span>.<br><i>Động lực</i>: văn hóa chính trị (soi đường, độc lập tự cường tự chủ); văn hóa văn nghệ (lòng yêu nước, lạc quan); văn hóa giáo dục (diệt giặc dốt, hiểu quy luật phát triển xã hội, “trồng người”); văn hóa đạo đức; văn hóa pháp luật.</div>
+    <div class="mini"><b>2. Văn hóa là một mặt trận</b>Văn nghệ sĩ là chiến sĩ trên mặt trận ấy. “Để làm tròn nhiệm vụ, chiến sĩ nghệ thuật phải có <span class="key">lập trường tư tưởng vững vàng</span>; ngòi bút là vũ khí sắc bén trong sự nghiệp phò chính trừ tà.” Phải hiểu và đánh giá đúng quần chúng.</div>
+    <div class="mini"><b>3. Văn hóa phục vụ quần chúng nhân dân</b>Quần chúng vừa là người sáng tác vừa là người thưởng thức, thẩm định.</div>
+  </div>
+  <h4>Xây dựng nền văn hóa mới</h4>
+  <ul>
+    <li><b>1943 (trong tù), 5 điểm lớn</b>: xây dựng <b>tâm lý</b>: tinh thần độc lập tự cường; <b>luân lý</b>: biết hy sinh mình, làm lợi cho quần chúng; <b>xã hội</b>: phúc lợi nhân dân; <b>chính trị</b>: dân quyền; <b>kinh tế</b>.</li>
+    <li>Kháng chiến chống Pháp: nền văn hóa <b>dân tộc, khoa học, đại chúng</b>.</li>
+    <li>Thời kỳ xây dựng CNXH: <b>nội dung xã hội chủ nghĩa, tính chất dân tộc</b>.</li>
+  </ul>
+
+  <h3 id="c6-2">II. Đạo đức</h3>
+  <h4>Vai trò</h4>
+  <p>Đạo đức là <b>gốc, nền tảng</b> của người cách mạng. “Cũng như sông thì có nguồn mới có nước… Người cách mạng phải có đạo đức, không có đạo đức thì dù tài giỏi mấy cũng không lãnh đạo được nhân dân.” <span class="key">“Có tài mà không có đức là người vô dụng; có đức mà không có tài thì làm việc gì cũng khó.”</span> Đạo đức là nhân tố tạo nên sức hấp dẫn của CNXH.</p>
+  <h4>Chuẩn mực đạo đức cách mạng</h4>
+  <ol>
+    <li><b>Trung với nước, hiếu với dân</b>: <span class="key">phẩm chất quan trọng nhất, bao trùm, chi phối các phẩm chất khác</span>. Kế thừa “trung với vua, hiếu với cha mẹ” nhưng đổi nội dung mới.</li>
+    <li><b>Cần, kiệm, liêm, chính, chí công vô tư</b>: “Trời có bốn mùa… Người có bốn đức: Cần, Kiệm, Liêm, Chính. Thiếu một đức thì không thành người.”</li>
+    <li><b>Thương yêu con người, sống có tình có nghĩa.</b></li>
+    <li><b>Tinh thần quốc tế trong sáng.</b></li>
+  </ol>
+  <h4>Nguyên tắc xây dựng đạo đức</h4>
+  <ul>
+    <li><b>Nói đi đôi với làm, phải nêu gương về đạo đức</b>: “Trước hết, mình phải làm gương… Làm gương về cả ba mặt: <span class="key">Tinh thần, vật chất và văn hóa</span>.” “Một tấm gương sống còn có giá trị hơn một trăm bài diễn văn tuyên truyền.”</li>
+    <li><b>Xây đi đôi với chống</b>.</li>
+    <li><b>Tu dưỡng đạo đức suốt đời</b>: “Đạo đức cách mạng không phải trên trời sa xuống. Nó do đấu tranh, rèn luyện bền bỉ hằng ngày mà phát triển và củng cố. Cũng như ngọc càng mài càng sáng, vàng càng luyện càng trong.”</li>
+  </ul>
+  <h4>Tư cách người cách mệnh (Đường cách mệnh, 1927), trích</h4>
+  <p class="muted">Tự mình: cần kiệm, hòa mà không tư, cả quyết sửa lỗi mình, cẩn thận mà không nhút nhát, hay hỏi, nhẫn nại, hay nghiên cứu xem xét, vị công vong tư, <b>không hiếu danh, không kiêu ngạo</b>, nói thì phải làm, giữ chủ nghĩa cho vững, hy sinh, ít lòng tham muốn về vật chất, bí mật. Đối với người: với từng người thì khoan thứ, với đoàn thể thì nghiêm, có lòng bày vẽ cho người, trực mà không táo bạo, hay xem xét người. Làm việc: xem xét hoàn cảnh kỹ càng, quyết đoán, dũng cảm, phục tùng đoàn thể.</p>
+
+  <h3 id="c6-3">III. Con người</h3>
+  <ul>
+    <li>Con người vừa là cá nhân, vừa là thành viên của gia đình, cộng đồng; con người cụ thể, lịch sử. “Chữ người, nghĩa hẹp là gia đình, anh em, họ hàng, bầu bạn. Nghĩa rộng là đồng bào cả nước. Rộng nữa là cả loài người.”</li>
+    <li>Con người là <b>vốn quý nhất</b>, là <b>mục tiêu và động lực</b> của cách mạng; là nhân tố quyết định thành công.</li>
+    <li>“Muốn xây dựng CNXH, trước hết cần có những con người XHCN.” “Vì lợi ích mười năm thì phải trồng cây, vì lợi ích trăm năm thì phải trồng người.”</li>
+    <li>Xây dựng con người là yêu cầu khách quan, vừa cấp bách vừa lâu dài; nội dung: ý thức làm chủ, tinh thần tập thể; cần kiệm; lối sống lành mạnh; có năng lực làm việc, có văn hóa, kỹ thuật. Phương pháp: giáo dục; nêu gương; tự rèn luyện.</li>
+  </ul>
+</section>
+
+<!-- ================= TỔNG HỢP ================= -->
+<section class="chap" id="c7">
+  <div class="chap-head"><span class="chap-num">Tổng hợp</span><h2>Bảng tra nhanh trước giờ thi</h2></div>
+  <h3 id="c7-1">Câu nói và nguồn</h3>
+  <table>
+    <tr><th>Câu nói / nội dung</th><th style="width:30%">Nguồn / ai</th></tr>
+    <tr><td>“Bỏ sưu thuế cho dân cày nghèo”; “Thâu hết ruộng đất của đế quốc chủ nghĩa làm của công chia cho dân cày nghèo”; “Thi hành luật ngày làm 8 giờ”</td><td><b>Chánh cương vắn tắt</b> (1930)</td></tr>
+    <tr><td>Thu phục công nhân, dân cày; lôi kéo tiểu tư sản, trí thức, trung nông; trung lập phú nông, trung tiểu địa chủ, tư sản</td><td><b>Sách lược vắn tắt</b> (1930)</td></tr>
+    <tr><td>“Đảng có vững cách mệnh mới thành công”; “chủ nghĩa chân chính nhất, chắc chắn nhất, cách mạng nhất”; “Cách mệnh đã 4 lần rồi”; “tự do bình đẳng giả dối… khoe khoang bên An Nam”; tư cách người cách mệnh</td><td><b>Đường cách mệnh</b> (1927)</td></tr>
+    <tr><td>“Nhóm trung kiên lãnh đạo”: những người rất trung thành, rất hăng hái; tẩy bỏ phần tử hủ hóa</td><td><b>Sửa đổi lối làm việc</b> (1947)</td></tr>
+    <tr><td>“Vận mệnh của giai cấp vô sản… gắn chặt với vận mệnh giai cấp bị áp bức ở thuộc địa”</td><td>Hồ Chí Minh, Đại hội V QTCS (1924)</td></tr>
+    <tr><td>Con đỉa hai vòi</td><td><b>Bản án chế độ thực dân Pháp</b> (1925)</td></tr>
+    <tr><td>Chỉ giải phóng thuộc địa khi vô sản thắng ở nước tiên tiến (làm giảm tính chủ động của thuộc địa)</td><td>Đại hội VI Quốc tế Cộng sản (1928)</td></tr>
+    <tr><td>“Đồng bào Nam Bộ là dân nước Việt Nam… chân lý đó không bao giờ thay đổi”</td><td><b>Thư gửi đồng bào Nam Bộ</b> (1946)</td></tr>
+    <tr><td>“Không có gì quý hơn độc lập, tự do”</td><td>Lời kêu gọi 17/7/1966</td></tr>
+    <tr><td>“Đảng ta là đạo đức, là văn minh”</td><td>Kỷ niệm 30 năm thành lập Đảng (1960)</td></tr>
+    <tr><td>“Đoàn kết toàn dân, phụng sự Tổ quốc” (8 chữ)</td><td>Ra mắt Đảng Lao động VN, 3/3/1951</td></tr>
+    <tr><td>“Chỉ có những người cách mạng chân chính mới thu thái được những điều hiểu biết quý báu…”</td><td><b>Lênin</b> (HCM dẫn lại)</td></tr>
+    <tr><td>“Người đỡ đầu văn học”</td><td>Anatole France, Léon Tolstoi</td></tr>
+  </table>
+
+  <h3 id="c7-2">Cặp từ khóa dễ nhầm</h3>
+  <table>
+    <tr><th>Hỏi</th><th>Đúng</th><th>Phương án nhiễu thường gặp</th></tr>
+    <tr><td>Điều kiện tiên quyết khi thực hiện tập trung dân chủ</td><td>Tổ chức Đảng trong sạch, vững mạnh</td><td>Tự phê bình và phê bình; kỷ luật nghiêm minh</td></tr>
+    <tr><td>Phẩm chất đạo đức bao trùm nhất</td><td>Trung với nước, hiếu với dân</td><td>Cần, kiệm, liêm, chính</td></tr>
+    <tr><td>Làm gương về các mặt</td><td>Tinh thần, vật chất, văn hóa</td><td>Chính trị, văn hóa, đạo đức</td></tr>
+    <tr><td>Khác nhau giữa phong trào giai cấp và dân tộc</td><td>Lực lượng, phương thức, khẩu hiệu</td><td>Bất kỳ tổ hợp nào có “mục tiêu”</td></tr>
+    <tr><td>Đánh giá chủ nghĩa Lênin</td><td>Chân chính nhất, chắc chắn nhất, cách mạng nhất</td><td>“tiến bộ nhất”; đảo thứ tự</td></tr>
+    <tr><td>Hiểu sâu sắc chủ nghĩa đế quốc nhờ</td><td>Tài liệu, sách, báo + thực tiễn tại các cường quốc đế quốc</td><td>Đấu tranh ở xứ thuộc địa</td></tr>
+    <tr><td>Pháp khai thác thuộc địa sau khi</td><td>Hoàn thành căn bản bình định về quân sự</td><td>“Biến VN thành thuộc địa và phong kiến” (đó là hệ quả)</td></tr>
+    <tr><td>Nội dung Yêu sách 1919</td><td>Bình đẳng về pháp lý; tự do, dân chủ</td><td>Độc lập</td></tr>
+    <tr><td>Trung lập</td><td>Phú nông, trung – tiểu địa chủ, tư sản chưa rõ mặt phản CM</td><td>Tiểu tư sản; đại địa chủ</td></tr>
+    <tr><td>Không có mâu thuẫn dân tộc</td><td>Tư sản mại bản, đại địa chủ</td><td>“Không bị áp bức bóc lột”</td></tr>
+    <tr><td>Lợi ích tối cao của dân tộc là</td><td>Mục tiêu phấn đấu (nguyên tắc bất di bất dịch)</td><td>Điều kiện tiên quyết; nhân tố quyết định</td></tr>
+    <tr><td>Đại đoàn kết thành lực lượng to lớn khi</td><td>Được tổ chức thành khối vững chắc (Mặt trận)</td><td>Được giác ngộ; được lãnh đạo</td></tr>
+    <tr><td>Nguyên tắc hoạt động của Mặt trận</td><td>Hiệp thương dân chủ</td><td>Tập trung dân chủ (nguyên tắc của Đảng, Nhà nước)</td></tr>
+    <tr><td>Trước hết phải đoàn kết trong Đảng ở</td><td>Cấp ủy, cán bộ lãnh đạo chủ chốt</td><td>Bộ Chính trị; mọi đảng viên</td></tr>
+    <tr><td>Thứ tự trước khi đưa quần chúng ra đấu tranh</td><td>Thức tỉnh → tổ chức → đoàn kết → huấn luyện</td><td>Các thứ tự đảo</td></tr>
+  </table>
+</section>
+</main>
+</div>
+
+<script>
+// Mục lục tự sinh
+const nav = document.getElementById("tocNav");
+document.querySelectorAll("section.chap").forEach(sec => {
+  const h2 = sec.querySelector("h2"), num = sec.querySelector(".chap-num").textContent;
+  const a = document.createElement("a"); a.href = "#"+sec.id; a.textContent = num+". "+h2.textContent.replace(/^(.{44}).+$/,"$1…"); nav.appendChild(a);
+  sec.querySelectorAll("h3[id]").forEach(h3 => { const s = document.createElement("a"); s.href="#"+h3.id; s.className="sub"; s.textContent = h3.textContent; nav.appendChild(s); });
+});
+// Đánh dấu mục đang đọc
+const links = [...nav.querySelectorAll("a")];
+const targets = links.map(a => document.querySelector(a.getAttribute("href")));
+const onScroll = () => {
+  let idx = 0; targets.forEach((t,i) => { if (t && t.getBoundingClientRect().top < 120) idx = i; });
+  links.forEach((a,i) => a.classList.toggle("active", i===idx));
+};
+document.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+// Mục lục trên điện thoại
+const toc = document.getElementById("toc");
+document.getElementById("tocBtn").onclick = () => toc.classList.toggle("open");
+nav.addEventListener("click", () => toc.classList.remove("open"));
+// Tiến độ ôn
+const KEY = "tthcm:done";
+let done = {}; try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){}
+const upd = () => { const n = Object.values(done).filter(Boolean).length; document.getElementById("doneN").textContent = n; document.getElementById("doneBar").style.width = (n/6*100)+"%"; };
+document.querySelectorAll("section.chap[data-chap]").forEach(sec => {
+  const cb = sec.querySelector(".chap-done input"), id = sec.dataset.chap;
+  cb.checked = !!done[id];
+  cb.onchange = () => { done[id] = cb.checked; try{ localStorage.setItem(KEY, JSON.stringify(done)); }catch(e){} upd(); };
+});
+upd();
+// Tìm kiếm không dấu
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase();
+const all = [...document.querySelectorAll("main p, main li, main tr, main .quote, main .trap, main .mini, main .ev")];
+const blocks = all.filter(b => !all.some(o => o!==b && b.contains(o)));
+const original = new Map(blocks.map(b => [b, b.innerHTML]));
+let tmr;
+document.getElementById("q").addEventListener("input", e => {
+  clearTimeout(tmr); tmr = setTimeout(() => {
+    const k = norm(e.target.value.trim());
+    blocks.forEach(b => { b.innerHTML = original.get(b); b.classList.remove("hidden-by-search"); });
+    document.querySelectorAll("section.chap, main h3, main h4, .hero").forEach(x => x.classList.remove("hidden-by-search"));
+    if (k.length < 2) return;
+    // chỉ ẩn khối lá (không chứa khối con khớp)
+    blocks.forEach(b => { if (!norm(b.textContent).includes(k)) b.classList.add("hidden-by-search"); });
+    blocks.forEach(b => { if (!b.classList.contains("hidden-by-search")) highlight(b, k); });
+    document.querySelectorAll("section.chap").forEach(sec => {
+      const any = [...sec.querySelectorAll("p, li, tr, .quote, .trap, .mini, .ev")].some(x => !x.classList.contains("hidden-by-search") && norm(x.textContent).includes(k));
+      sec.classList.toggle("hidden-by-search", !any);
+      sec.querySelectorAll("h3,h4").forEach(h => h.classList.add("hidden-by-search"));
+    });
+    document.querySelector(".hero").classList.add("hidden-by-search");
+  }, 150);
+});
+function highlight(el, k){
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(n => {
+    const t = n.nodeValue, nt = norm(t), i = nt.indexOf(k);
+    if (i < 0 || nt.length !== t.length) return;
+    const span = document.createElement("span");
+    span.innerHTML = t.slice(0,i).replace(/</g,"&lt;") + "<mark>" + t.slice(i,i+k.length).replace(/</g,"&lt;") + "</mark>" + t.slice(i+k.length).replace(/</g,"&lt;");
+    n.parentNode.replaceChild(span, n);
+  });
+}
+</script>
+</body>
+</html>
