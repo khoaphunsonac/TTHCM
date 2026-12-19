@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ôn tập kiến thức Tư tưởng Hồ Chí Minh</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("tthcm:theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{
@@ -12,7 +13,16 @@
   --sans:"Be Vietnam Pro", system-ui, sans-serif; --serif:"Literata", Georgia, serif;
   color-scheme: light;
 }
+[data-theme=dark]{
+  --bg:#11151d; --paper:#1a202b; --sunk:#222a37; --ink:#e6e9f0; --ink-2:#c5cbd8; --muted:#a3acbd; --line:#2d3544;
+  --accent:#7c9cff; --accent-ink:#9fb6ff; --accent-soft:#232d47; --on-accent:#0e1424; --gold:#f0b54a; --gold-soft:#3a2f17; --gold-line:#5a4720;
+  color-scheme: dark;
+}
 *{box-sizing:border-box}
+.theme-btn{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink-2,var(--ink));cursor:pointer;transition:border-color .15s,color .15s}
+.theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+[data-theme=dark] .theme-btn svg{transform:rotate(180deg)}
+.theme-btn svg{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
@@ -118,11 +128,15 @@ mark{background:#ffe27a;color:#1d2433;border-radius:3px;padding:0 1px}
 }
 @media (max-width:720px){
   .top-inner{flex-wrap:wrap;padding:10px 16px;gap:10px}
-  .brand{flex:1;font-size:15px}
+  .brand{flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .brand small{display:none}
   .top-inner .sp{display:none}
-  .search{order:5;width:100%;flex-basis:100%}
+  .brand{order:1} .theme-btn{order:2} .btn.dark{order:3}
+  .top-inner::after{content:"";order:4;flex-basis:100%;height:0}
+  #tocBtn{order:5}
+  .search{order:6;width:auto;flex:1 1 0;min-width:0}
   .btn{padding:8px 12px;font-size:13.5px}
+  .theme-btn{width:36px;height:36px}
   main p, main li{font-size:17px}
   .quote{padding:16px 18px 16px 40px}
   .quote::before{left:12px;font-size:44px}
@@ -140,6 +154,7 @@ mark{background:#ffe27a;color:#1d2433;border-radius:3px;padding:0 1px}
     <div class="brand">Ôn tập Tư tưởng Hồ Chí Minh<small>Tóm tắt theo giáo trình Bộ GD&ĐT (2021) · có ghi chú các bẫy hay gặp trong đề</small></div>
     <div class="sp"></div>
     <input class="search" id="q" placeholder="Tìm (gõ không dấu cũng được)…">
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Bật/tắt chế độ tối" title="Sáng/tối"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
     <a class="btn dark" href="on-tap-cau-hoi.html">Luyện đề →</a>
   </div>
 </header>
@@ -154,7 +169,7 @@ mark{background:#ffe27a;color:#1d2433;border-radius:3px;padding:0 1px}
 <main id="content">
 <div class="hero">
   <h1>Ôn tập kiến thức trọng tâm</h1>
-  <p>Tóm tắt 6 chương của giáo trình, tập trung vào những ý các đề cuối kỳ (HK203, HK222, HK231, HK232, HK241) hay hỏi. Ô vàng <b>“Bẫy đề”</b> ghi lại các phương án nhiễu thường gặp trong đề. Đề thi trắc nghiệm hay hỏi đúng nguyên văn từng cụm từ, nên nhớ kỹ các <span class="key">từ khóa tô đỏ</span>.</p>
+  <p>Tóm tắt 6 chương của giáo trình, tập trung vào những ý các đề cuối kỳ (HK203, HK222, HK231, HK232, HK241) hay hỏi. Ô vàng <b>“Bẫy đề”</b> ghi lại các phương án nhiễu thường gặp trong đề. Đề thi trắc nghiệm hay hỏi đúng nguyên văn từng cụm từ, nên nhớ kỹ các <span class="key">từ khóa được tô màu</span>.</p>
   <div class="chips"><span class="chip">40 câu · 50 phút · không dùng tài liệu</span><span class="chip">Chương 3, 4, 5 chiếm phần lớn đề</span><span class="chip">Chương 2: cơ sở hình thành, câu nói, nhân vật</span></div>
 </div>
 
@@ -672,5 +687,6 @@ function highlight(el, k){
   });
 }
 </script>
+<script>document.getElementById("themeBtn").onclick=function(){var d=document.documentElement,t=d.dataset.theme==="dark"?"light":"dark";d.dataset.theme=t;try{localStorage.setItem("tthcm:theme",t)}catch(e){}};</script>
 </body>
 </html>

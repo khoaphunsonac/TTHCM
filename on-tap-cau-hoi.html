@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luyện đề Tư tưởng Hồ Chí Minh</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("tthcm:theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{
@@ -13,7 +14,17 @@
   --radius:14px; --font:"Be Vietnam Pro", system-ui, sans-serif; --shadow:0 1px 2px rgba(29,36,51,.05), 0 8px 22px -14px rgba(29,36,51,.22);
   color-scheme: light;
 }
+[data-theme=dark]{
+  --bg:#11151d; --paper:#1a202b; --sunk:#222a37; --ink:#e6e9f0; --ink-2:#c5cbd8; --muted:#a3acbd; --line:#2d3544; --line-2:#3d4759;
+  --accent:#7c9cff; --accent-ink:#9fb6ff; --accent-soft:#232d47; --on-accent:#0e1424;
+  --ok:#4cc985; --ok-soft:#173326; --bad:#ff7a7a; --bad-soft:#3a1d1f; --warn:#f0b54a; --warn-soft:#3a2f17; --warn-line:#5a4720;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 24px -14px rgba(0,0,0,.7); color-scheme: dark;
+}
 *{box-sizing:border-box}
+.theme-btn{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink-2,var(--ink));cursor:pointer;transition:border-color .15s,color .15s}
+.theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+[data-theme=dark] .theme-btn svg{transform:rotate(180deg)}
+.theme-btn svg{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased}
@@ -52,7 +63,7 @@ h2{font-size:20px;margin:0 0 12px}
 .btn.ghost{background:var(--paper);color:var(--ink);border-color:var(--line-2)}
 .btn.ghost:hover:not(:disabled){background:var(--sunk)}
 .btn.accent{background:var(--ok);border-color:var(--ok);color:var(--on-accent)}
-.btn.accent:hover:not(:disabled){background:#156e3c;border-color:#156e3c}
+.btn.accent:hover:not(:disabled){background:color-mix(in srgb,var(--ok) 82%,#000);border-color:color-mix(in srgb,var(--ok) 82%,#000)}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 /* quiz */
 .qhead{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
@@ -119,7 +130,8 @@ footer{max-width:960px;margin:0 auto;padding:0 24px 40px;color:var(--muted);font
 @media (max-width:640px){
   .top-inner{padding:10px 14px;gap:10px}
   .brand small{display:none}
-  .top-inner nav{margin-left:0;width:100%;flex-wrap:nowrap}
+  .top-inner nav{margin-left:0;width:100%;flex-wrap:nowrap;order:5}
+  .theme-btn{margin-left:auto;width:34px;height:34px}
   .tab{flex:1 1 auto;text-align:center;padding:7px 4px;font-size:13px;white-space:nowrap}
   main{padding:24px 14px 64px}
   .card{padding:18px 16px;border-radius:16px}
@@ -141,6 +153,7 @@ footer{max-width:960px;margin:0 auto;padding:0 24px 40px;color:var(--muted);font
       <button class="tab" role="tab" data-view="bank">Tra cứu</button>
       <a class="tab" href="on-tap-kien-thuc.html">Ôn kiến thức →</a>
     </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Bật/tắt chế độ tối" title="Sáng/tối"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
   </div>
 </header>
 
@@ -718,5 +731,6 @@ $("#bankQ").addEventListener("input", renderBank);
 
 renderHome();
 </script>
+<script>document.getElementById("themeBtn").onclick=function(){var d=document.documentElement,t=d.dataset.theme==="dark"?"light":"dark";d.dataset.theme=t;try{localStorage.setItem("tthcm:theme",t)}catch(e){}};</script>
 </body>
 </html>
