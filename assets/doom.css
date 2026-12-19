@@ -1,0 +1,72 @@
+/* Doomsday decor layer: original assets only (SVG sigil, CSS metal, canvas embers). */
+:root{
+  --grain-op:.05; --sigil-op:.16; --rivet:#9aa8a0; --rivet-hi:#ffffff;
+  --plate-edge:color-mix(in srgb,var(--ink) 9%,transparent);
+}
+[data-theme=dark]{ --grain-op:.085; --sigil-op:.34; --rivet:#3c4a43; --rivet-hi:#8fa198; }
+
+/* film grain over everything, never intercepts input */
+body::after{
+  content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:var(--grain-op);mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* vignette, dark only */
+[data-theme=dark] body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.55) 100%);
+}
+body > *{position:relative;z-index:1}
+body > header.top{z-index:30}
+
+/* header: forged edge with an energy seam in the middle */
+header.top{box-shadow:none!important}
+header.top::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 25%,transparent) 20%,var(--accent) 50%,color-mix(in srgb,var(--accent) 25%,transparent) 80%,transparent);
+}
+[data-theme=dark] header.top::after{box-shadow:0 0 8px color-mix(in srgb,var(--accent) 45%,transparent)}
+
+/* armour plate: brushed top light + four rivets */
+.plate, main .card, a.card{
+  background-image:
+    radial-gradient(circle at 14px 14px,var(--rivet-hi) 0 .8px,var(--rivet) 1.2px 2.6px,transparent 3.2px),
+    radial-gradient(circle at calc(100% - 14px) 14px,var(--rivet-hi) 0 .8px,var(--rivet) 1.2px 2.6px,transparent 3.2px),
+    radial-gradient(circle at 14px calc(100% - 14px),var(--rivet-hi) 0 .8px,var(--rivet) 1.2px 2.6px,transparent 3.2px),
+    radial-gradient(circle at calc(100% - 14px) calc(100% - 14px),var(--rivet-hi) 0 .8px,var(--rivet) 1.2px 2.6px,transparent 3.2px),
+    linear-gradient(180deg,var(--plate-edge),transparent 38%);
+  box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 7%,transparent),var(--shadow,0 8px 22px -14px rgba(0,0,0,.4));
+}
+
+/* sigil */
+[data-sigil]{position:relative;isolation:isolate}
+.sigil-wrap{position:absolute;z-index:-1;pointer-events:none;color:var(--accent);opacity:0;
+  transition:opacity 1.6s cubic-bezier(.16,1,.3,1),transform 1.8s cubic-bezier(.16,1,.3,1),filter 1.8s cubic-bezier(.16,1,.3,1);transform:scale(.86);filter:blur(6px)}
+.doom-lit .sigil-wrap{opacity:var(--sigil-op);transform:none;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--accent) 60%,transparent))}
+:root[data-theme=light].doom-lit .sigil-wrap{filter:none}
+.sigil{display:block;width:100%;height:100%;overflow:visible}
+.sigil .sg-o,.sigil .sg-i{transform-origin:300px 300px;transform-box:view-box}
+.sigil .sg-o{animation:sg-spin 140s linear infinite}
+.sigil .sg-i{animation:sg-spin 90s linear infinite reverse}
+@keyframes sg-spin{to{transform:rotate(360deg)}}
+
+/* embers canvas */
+.embers{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+@media (prefers-reduced-motion: reduce){
+  .sigil .sg-o,.sigil .sg-i{animation:none}
+  .sigil-wrap{transition:none}
+}
+
+/* placements */
+.sg-index{width:min(760px,130vw);aspect-ratio:1;left:50%;top:50%;translate:-50% -54%}
+.doom-lit .sg-index{opacity:calc(var(--sigil-op)*.72)}
+.sg-index ~ p{text-shadow:0 1px 10px var(--bg),0 0 2px var(--bg)}
+.hero > .sigil-wrap{width:440px;aspect-ratio:1;right:-190px;top:-120px}
+#v-home > .sigil-wrap{width:420px;aspect-ratio:1;right:-150px;top:-150px}
+:root{--sigil-read:.10}
+[data-theme=dark]{--sigil-read:.22}
+.doom-lit .hero > .sigil-wrap,.doom-lit #v-home > .sigil-wrap{opacity:var(--sigil-read)}
+html,body{overflow-x:clip}
+@media (max-width:720px){
+  .hero > .sigil-wrap,#v-home > .sigil-wrap{width:300px;right:-130px;top:-90px}
+}

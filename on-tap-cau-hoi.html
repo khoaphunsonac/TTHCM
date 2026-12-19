@@ -153,13 +153,15 @@ h1{font-family:var(--display);text-transform:uppercase;font-size:clamp(38px,5vw,
 h2{font-family:var(--display);text-transform:uppercase;letter-spacing:.03em;font-size:24px}
 .card,.exam-btn{box-shadow:var(--shadow)}
 .exam-btn b{font-family:var(--display);text-transform:uppercase;letter-spacing:.03em;font-size:21px}
-.exam-btn:hover:not([disabled]){box-shadow:0 0 0 1px var(--accent),0 10px 30px -12px color-mix(in srgb,var(--accent) 45%,transparent)}
-.progress i{box-shadow:0 0 12px var(--accent)}
+.exam-btn:hover:not([disabled]){box-shadow:0 0 0 1px var(--accent),0 12px 30px -12px color-mix(in srgb,var(--accent) 45%,transparent)}
+[data-theme=dark] .progress i{box-shadow:0 0 12px var(--accent)}
 .btn:not(.ghost):not(.accent):hover:not(:disabled){box-shadow:0 6px 20px -8px var(--accent)}
 .score .big{font-family:var(--display);font-size:clamp(64px,10vw,88px);letter-spacing:0}
 .timer,.pill{font-variant-numeric:tabular-nums}
 .fc .face small{font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;font-size:14px}
 </style>
+<link rel="stylesheet" href="assets/doom.css">
+<script src="assets/doom.js" defer></script>
 </head>
 <body>
 <header class="top">
@@ -177,7 +179,7 @@ h2{font-family:var(--display);text-transform:uppercase;letter-spacing:.03em;font
 
 <main>
   <!-- HOME -->
-  <section id="v-home">
+  <section id="v-home" data-sigil>
     <h1>Chọn đề để luyện</h1>
     <p class="lead">4 đề trắc nghiệm gốc (160 câu), chế độ trộn ngẫu nhiên và chế độ ôn lại các câu đã làm sai. Kết quả được lưu trên trình duyệt này.</p>
     <div class="grid" id="examGrid"></div>

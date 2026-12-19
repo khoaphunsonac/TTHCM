@@ -28,12 +28,14 @@ body{background-image:radial-gradient(900px 500px at 50% 20%,var(--glow),transpa
 ::selection{background:var(--accent);color:var(--on-accent)}
 h1{font-family:var(--display);text-transform:uppercase;font-size:clamp(44px,7vw,72px);line-height:.98;letter-spacing:.005em;text-wrap:balance;margin-bottom:18px}
 a.card b{font-family:var(--display);text-transform:uppercase;letter-spacing:.04em;font-size:24px}
-a.card:hover{box-shadow:0 0 0 1px var(--accent),0 14px 34px -14px color-mix(in srgb,var(--accent) 50%,transparent)}
+a.card:hover{box-shadow:0 0 0 1px var(--accent),0 16px 34px -14px color-mix(in srgb,var(--accent) 50%,transparent)}
 </style>
+<link rel="stylesheet" href="assets/doom.css">
+<script src="assets/doom.js" defer></script>
 </head>
-<body>
+<body data-embers>
 <button class="theme-btn" id="themeBtn" type="button" aria-label="Bật/tắt chế độ tối" title="Sáng/tối"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
-<main>
+<main data-sigil>
   <h1>Ôn thi Tư tưởng Hồ Chí Minh</h1>
   <p>SP1037 · tóm tắt 6 chương theo giáo trình và luyện 160 câu trắc nghiệm từ các đề cuối kỳ.</p>
   <div class="grid">
