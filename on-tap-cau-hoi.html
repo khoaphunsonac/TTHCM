@@ -162,10 +162,10 @@ h2{font-family:var(--display);text-transform:uppercase;letter-spacing:.03em;font
 .timer,.pill{font-variant-numeric:tabular-nums}
 .fc .face small{font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;font-size:14px}
 </style>
-<link rel="stylesheet" href="assets/doom.css?v=20261219f">
-<script src="assets/doom.js?v=20261219f" defer></script>
-<script src="assets/doom-fx.js?v=20261219f" defer></script>
-<script src="assets/doom-music.js?v=20261219f" defer></script>
+<link rel="stylesheet" href="assets/doom.css?v=20261219g">
+<script src="assets/doom.js?v=20261219g" defer></script>
+<script src="assets/doom-fx.js?v=20261219g" defer></script>
+<script src="assets/doom-music.js?v=20261219g" defer></script>
 </head>
 <body>
 <header class="top">
@@ -203,7 +203,7 @@ h2{font-family:var(--display);text-transform:uppercase;letter-spacing:.03em;font
     </div>
 
     <div class="notice">
-      <b>Về đáp án.</b> Đề HK232 (mã 4858) <b>chấm theo đáp án tham khảo</b> kèm theo đề. Ở 26/40 câu, đáp án tham khảo khác <i>Giáo trình Tư tưởng Hồ Chí Minh</i> (Bộ GD&ĐT, 2021), ví dụ câu “chân lý”: đáp án tham khảo chọn <i>“Đảng có vững cách mệnh mới thành công”</i>, giáo trình ghi <i>“Đồng bào Nam Bộ là dân nước Việt Nam”</i>. Ở những câu này, phần giải thích ghi rõ giáo trình chọn gì và căn cứ ở đâu.
+      <b>Về đáp án.</b> Tất cả các đề đều <b>chấm theo <i>Giáo trình Tư tưởng Hồ Chí Minh</i></b> (Bộ GD&ĐT, 2021). Đề HK232 (mã 4858) có kèm đáp án tham khảo, nhưng 26/40 câu trong đó lệch với giáo trình, ví dụ câu “chân lý”: đáp án tham khảo chọn <i>“Đảng có vững cách mệnh mới thành công”</i>, giáo trình ghi <i>“Đồng bào Nam Bộ là dân nước Việt Nam”</i>. Những câu này đã sửa theo giáo trình, phần giải thích có ghi căn cứ và đáp án tham khảo cũ.
       Các đề còn lại không có đáp án gốc, nên đáp án ở đây do mình tự lập theo giáo trình. Câu nào giáo trình không nói rõ sẽ được gắn nhãn <span class="tag u">Chưa chắc</span>.
     </div>
     <p class="muted keys" style="font-size:14px">Phím tắt khi làm bài: <kbd>1</kbd>–<kbd>4</kbd> hoặc <kbd>A</kbd>–<kbd>D</kbd> để chọn · <kbd>Enter</kbd>/<kbd>→</kbd> câu tiếp · <kbd>←</kbd> câu trước · <kbd>F</kbd> đánh dấu.</p>
@@ -288,10 +288,10 @@ h2{font-family:var(--display);text-transform:uppercase;letter-spacing:.03em;font
 <script>
 /* ============ DỮ LIỆU ============
   Mỗi câu: [câu hỏi, [A,B,C,D], đáp án, ghi chú, cờ]
-  cờ: "u" = chưa chắc; "k:X" = đáp án tham khảo gốc chọn X, khác đáp án giáo trình ghi ở cột 3. Trang chấm theo X (đáp án tham khảo); ghi chú là bằng chứng của giáo trình.
+  cờ: "u" = chưa chắc; "k:X" = đáp án tham khảo gốc chọn X, lệch với giáo trình. Trang luôn chấm theo cột 3 (giáo trình); ghi chú là căn cứ của giáo trình.
 */
 const EXAMS = [
-{ id:"hk232", name:"HK232 · Mã 4858", sub:"Thi 15/05/2024 · có đáp án tham khảo", qs:[
+{ id:"hk232", name:"HK232 · Mã 4858", sub:"Thi 15/05/2024 · chấm theo giáo trình", qs:[
 ["Quan điểm nào được Hồ Chí Minh khẳng định đó là một “chân lý”?",["“Đồng bào Nam Bộ là dân nước Việt Nam”","“Dân tộc cách mệnh thì chưa phân giai cấp”","“Đảng có vững cách mệnh mới thành công”","“Đế quốc Mỹ nhất định phải cút khỏi nước ta”"],"A","Thư gửi đồng bào Nam Bộ (1946): “Đồng bào Nam Bộ là dân nước Việt Nam. Sông có thể cạn, núi có thể mòn, song chân lý đó không bao giờ thay đổi.”","k:C"],
 ["Theo Hồ Chí Minh, để tạo ra “nhóm trung kiên lãnh đạo”, Đảng phải lựa chọn từ những người",["tận tâm phụng sự Tổ quốc","rất trung thành, rất hăng hái","kiên quyết nhất, hăng hái nhất","uy lực không thể khuất phục"],"B","Sửa đổi lối làm việc, điều 9: “Đảng phải chọn lựa những người rất trung thành và rất hăng hái, đoàn kết họ thành nhóm trung kiên lãnh đạo.”","k:A"],
 ["Theo Hồ Chí Minh, những điều giả dối mà thực dân Pháp “khoe khoang bên An Nam” là",["dân chủ và độc lập","ấm no và hạnh phúc","độc lập và tự do","tự do và bình đẳng"],"D","“…không phải tự do và bình đẳng giả dối như đế quốc chủ nghĩa Pháp khoe khoang bên An Nam.” (Đường cách mệnh)"],
@@ -547,9 +547,9 @@ const store = {
 const ALLQ = [];
 EXAMS.forEach(ex => ex.qs.forEach((r,i) => {
   const flag = r[4]||"";
-  const key = flag.startsWith("k:") ? flag.slice(2) : null;   // có đáp án tham khảo khác giáo trình → chấm theo đáp án tham khảo
-  ALLQ.push({ uid: ex.id+"-"+(i+1), exam: ex.id, examName: ex.name, num: i+1, q:r[0], opts:r[1], ans:LET.indexOf(key||r[2]), note:r[3]||"",
-    unsure: flag==="u", tb: key ? LET.indexOf(r[2]) : null });
+  const key = flag.startsWith("k:") ? flag.slice(2) : null;   // đáp án tham khảo của đề khi lệch giáo trình, chỉ để hiển thị
+  ALLQ.push({ uid: ex.id+"-"+(i+1), exam: ex.id, examName: ex.name, num: i+1, q:r[0], opts:r[1], ans:LET.indexOf(r[2]), note:r[3]||"",
+    unsure: flag==="u", ref: key ? LET.indexOf(key) : null });
 }));
 const byUid = Object.fromEntries(ALLQ.map(q=>[q.uid,q]));
 
@@ -574,7 +574,7 @@ function renderHome(){
   const items = EXAMS.map(ex => `<button class="exam-btn" data-exam="${ex.id}"><b>${ex.name}</b><span>${ex.sub} · ${ex.qs.length} câu</span>${best[ex.id]!=null?`<div class="best">Điểm cao nhất: ${best[ex.id]}/10</div>`:""}</button>`);
   items.push(`<button class="exam-btn" data-exam="mix"><b>Trộn ngẫu nhiên</b><span>Lấy ngẫu nhiên từ cả 4 đề (bỏ câu trùng)</span>${best.mix!=null?`<div class="best">Điểm cao nhất: ${best.mix}/10</div>`:""}</button>`);
   items.push(`<button class="exam-btn" data-exam="wrong" ${wrong.length?"":"disabled"}><b>Ôn câu đã sai</b><span>${wrong.length} câu đang lưu · trả lời đúng sẽ được gỡ khỏi danh sách</span></button>`);
-  items.push(`<button class="exam-btn" data-exam="unsure"><b>Câu cần lưu ý</b><span>Các câu đáp án tham khảo khác giáo trình hoặc chưa chắc chắn (${ALLQ.filter(q=>q.tb!=null||q.unsure).length} câu)</span></button>`);
+  items.push(`<button class="exam-btn" data-exam="unsure"><b>Câu cần lưu ý</b><span>Các câu đáp án tham khảo khác giáo trình hoặc chưa chắc chắn (${ALLQ.filter(q=>q.ref!=null||q.unsure).length} câu)</span></button>`);
   $("#examGrid").innerHTML = items.join("");
   $("#examGrid").querySelectorAll(".exam-btn").forEach(b => b.onclick = () => { if(!b.disabled) start(b.dataset.exam); });
   // settings persist
@@ -605,7 +605,7 @@ function start(kind, uidList){
   if (uidList){ qs = uidList.map(u=>byUid[u]); label = "Làm lại câu sai"; }
   else if (kind==="mix"){ qs = shuffle(dedupe(ALLQ)).slice(0,n); label="Trộn ngẫu nhiên"; }
   else if (kind==="wrong"){ qs = shuffle(store.get("wrong",[]).map(u=>byUid[u]).filter(Boolean)); label="Ôn câu đã sai"; }
-  else if (kind==="unsure"){ qs = ALLQ.filter(q=>q.tb!=null||q.unsure); label="Câu cần lưu ý"; }
+  else if (kind==="unsure"){ qs = ALLQ.filter(q=>q.ref!=null||q.unsure); label="Câu cần lưu ý"; }
   else { const ex = EXAMS.find(e=>e.id===kind); qs = ALLQ.filter(q=>q.exam===kind); label = ex.name; }
   if (!qs.length) return;
   if ($("#optShuffleQ").checked && !["mix","wrong"].includes(kind)) qs = shuffle(qs);
@@ -681,9 +681,8 @@ function explainHTML(q, it){
   const right = LET[it.order.indexOf(q.ans)];
   let tags = "";
   if (q.unsure) tags += `<span class="tag u">Chưa chắc</span>`;
-  if (q.tb!=null) tags += `<span class="tag k">Giáo trình chọn ${LET[it.order.indexOf(q.tb)]}: ${esc(quoteOpt(q.opts[q.tb]))}</span>`;
-  const src = q.tb!=null ? "Theo đáp án tham khảo của đề." : "";
-  return `<div class="explain">${tags}<div style="margin-top:${tags?6:0}px"><b>Đáp án: ${right}.</b> ${src}${q.tb!=null && q.note ? ` <span class="muted">Căn cứ của giáo trình: ${esc(q.note)}</span>` : esc(q.note)}</div></div>`;
+  if (q.ref!=null) tags += `<span class="tag k">Đáp án tham khảo ghi ${LET[it.order.indexOf(q.ref)]}, lệch giáo trình</span>`;
+  return `<div class="explain">${tags}<div style="margin-top:${tags?6:0}px"><b>Đáp án: ${right}.</b> ${esc(q.note)}</div></div>`;
 }
 function choose(oi){
   const it = state.items[state.i];
@@ -732,7 +731,7 @@ function renderReview(){
     const q=x.q, ok = x.pick===q.ans;
     return `<div class="review-item"><div class="q">${k+1}. ${esc(q.q)} <span class="muted" style="font-weight:400;font-size:13px">(${q.examName} #${q.num})</span></div>
       <div class="a">${x.pick===null?'<span class="you">Bỏ trống</span>':ok?'<span class="right">✓ '+esc(q.opts[q.ans])+'</span>':'<span class="you">✗ '+esc(q.opts[x.pick])+'</span>'}${ok?"":` → <span class="right">${esc(q.opts[q.ans])}</span>`}</div>
-      <div class="a muted">${q.unsure?'<span class="tag u">Chưa chắc</span> ':''}${q.tb!=null?`<span class="tag k">Giáo trình: ${esc(quoteOpt(q.opts[q.tb]))}</span> `:''}${esc(q.note)}</div></div>`;
+      <div class="a muted">${q.unsure?'<span class="tag u">Chưa chắc</span> ':''}${q.ref!=null?`<span class="tag k">Đáp án tham khảo (lệch giáo trình): ${esc(quoteOpt(q.opts[q.ref]))}</span> `:''}${esc(q.note)}</div></div>`;
   }).join("") : `<p class="muted" style="margin-top:14px">Không có câu sai. Tuyệt vời!</p>`;
 }
 document.querySelectorAll('input[name="rf"]').forEach(r => r.onchange = renderReview);
@@ -779,7 +778,7 @@ function renderBank(){
   const k = norm($("#bankQ").value.trim());
   const rows = [];
   ALLQ.forEach(q => { const hay = norm(q.q+" "+q.opts.join(" ")+" "+q.note); if (!k || hay.includes(k)) rows.push(
-    `<tr><td style="white-space:nowrap" class="muted">${q.examName} <br>#${q.num}</td><td><b>${esc(q.q)}</b><br>→ <span style="color:var(--ok);font-weight:600">${LET[q.ans]}. ${esc(q.opts[q.ans])}</span> ${q.unsure?'<span class="tag u">Chưa chắc</span>':''}${q.tb!=null?` <span class="tag k">Giáo trình: ${esc(quoteOpt(q.opts[q.tb]))}</span>`:''}<div class="muted" style="font-size:14px">${esc(q.note)}</div></td></tr>`); });
+    `<tr><td style="white-space:nowrap" class="muted">${q.examName} <br>#${q.num}</td><td><b>${esc(q.q)}</b><br>→ <span style="color:var(--ok);font-weight:600">${LET[q.ans]}. ${esc(q.opts[q.ans])}</span> ${q.unsure?'<span class="tag u">Chưa chắc</span>':''}${q.ref!=null?` <span class="tag k">Đáp án tham khảo (lệch giáo trình): ${esc(quoteOpt(q.opts[q.ref]))}</span>`:''}<div class="muted" style="font-size:14px">${esc(q.note)}</div></td></tr>`); });
   FLASH.forEach(s => s.cards.forEach((c,i) => { if (!k || norm(c.join(" ")).includes(k)) rows.push(
     `<tr><td class="muted" style="white-space:nowrap">${s.name.replace("Bản ghi lại đề ","Ghi lại ")} <br>#${i+1}</td><td><b>${esc(c[0])}</b><br>→ <span style="color:var(--ok);font-weight:600">${esc(c[1])}</span>${c[2]?`<div class="muted" style="font-size:14px">${esc(c[2])}</div>`:""}</td></tr>`); }));
   $("#bankList").innerHTML = `<p class="muted">${rows.length} kết quả</p><table class="list-table"><tbody>${rows.slice(0,300).join("")}</tbody></table>`;
